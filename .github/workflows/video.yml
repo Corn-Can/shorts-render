@@ -41,7 +41,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
-      matrix: { part: [0,1,2,3,4,5,6,7,8,9,10,11,12] }
+      max-parallel: 11   # account limit is 20 concurrent jobs; leave room for other workflows
+      matrix: { part: [0,1,2,3,4,5,6,7,8,9,10] }
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 >/dev/null
@@ -55,7 +56,7 @@ jobs:
       - run: |
           set -o pipefail; nproc
           xvfb-run -a -s "-screen 0 1280x720x24" blender-bin/blender -b --python "blender/${{ inputs.script }}.py" -- \
-            --out "$OUT" ${{ inputs.args }} --part ${{ matrix.part }} --parts 13 2>&1 | grep --line-buffered -E "^FRAME |^PART |RENDER_DONE|GPU_RENDERER|Error|Traceback|^  File"
+            --out "$OUT" ${{ inputs.args }} --part ${{ matrix.part }} --parts 11 2>&1 | grep --line-buffered -E "^FRAME |^PART |RENDER_DONE|GPU_RENDERER|Error|Traceback|^  File"
           FIRST=$(ls "$OUT/frames" | head -1 | sed 's/f_0*\([0-9]*\)\.png/\1/')
           mkdir -p up; cp "$OUT/timeline.json" up/
           ffmpeg -v error -framerate 30 -start_number "$FIRST" -i "$OUT/frames/f_%04d.png" -c:v libx264 -preset medium -crf 6 -pix_fmt yuv444p "up/part_${FIRST}.mkv"

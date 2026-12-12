@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env: { LIBGL_ALWAYS_SOFTWARE: "1", GALLIUM_DRIVER: llvmpipe, EP: "${{ needs.plan.outputs.ep }}" }
-    strategy: { matrix: { part: [0, 1, 2, 3, 4, 5] } }
+    strategy: { max-parallel: 5, matrix: { part: [0, 1, 2, 3, 4, 5] } }
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 >/dev/null
@@ -68,7 +68,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env: { EP: "${{ needs.plan.outputs.ep }}" }
-    strategy: { max-parallel: 6, matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    strategy: { max-parallel: 5, matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
