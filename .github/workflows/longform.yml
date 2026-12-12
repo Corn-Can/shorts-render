@@ -1,0 +1,92 @@
+name: longform
+on:
+  push: { branches: [main], paths: ["longform/episodes/**"] }
+  schedule: [{ cron: "7 5 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: longform, cancel-in-progress: false }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", PARTS: 8 }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { ep: "${{ steps.p.outputs.ep }}", scene: "${{ steps.p.outputs.scene }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          for f in longform/episodes/ep*.json; do
+            E=$(basename "$f" .json)
+            A=$(gh release view "lf-$E" -R "$R" --json assets --jq '.assets[].name' 2>/dev/null || true)
+            if echo "$A" | grep -qx complete.txt; then continue; fi
+            echo "ep=$E" >> "$GITHUB_OUTPUT"
+            if echo "$A" | grep -qx scene_src.mp4; then echo "scene=done" >> "$GITHUB_OUTPUT"; fi
+            break
+          done
+          cat "$GITHUB_OUTPUT"
+  scene:
+    needs: plan
+    if: needs.plan.outputs.ep != '' && needs.plan.outputs.scene != 'done'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env: { LIBGL_ALWAYS_SOFTWARE: "1", GALLIUM_DRIVER: llvmpipe, EP: "${{ needs.plan.outputs.ep }}" }
+    strategy: { matrix: { part: [0, 1, 2, 3, 4, 5] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 >/dev/null
+      - uses: actions/cache@v4
+        with: { path: blender-bin, key: blender-4.0.2 }
+      - run: |
+          if [ ! -x blender-bin/blender ]; then
+            curl -fsSL https://download.blender.org/release/Blender4.0/blender-4.0.2-linux-x64.tar.xz -o b.tar.xz
+            mkdir -p blender-bin && tar -xf b.tar.xz -C blender-bin --strip-components=1 && rm b.tar.xz
+          fi
+      - run: |
+          set -o pipefail
+          THEME=$(python3 -c "import json;print(json.load(open('longform/episodes/$EP.json'))['theme'])")
+          xvfb-run -a -s "-screen 0 1280x720x24" blender-bin/blender -b --python blender/lofi_room.py -- --out "$PWD/out/scene" --theme "$THEME" \
+            --part ${{ matrix.part }} --parts 6 2>&1 | grep --line-buffered -E "^Saved|^THEME|Error|Traceback|^  File| Time:"
+          [ "$(ls out/scene/frames/f_*.png | wc -l)" = 50 ]
+      - uses: actions/upload-artifact@v4
+        with: { name: "scene-${{ matrix.part }}", path: "out/scene/frames/f_*.png", retention-days: 2 }
+  pack:
+    needs: [plan, scene]
+    runs-on: ubuntu-latest
+    env: { EP: "${{ needs.plan.outputs.ep }}" }
+    steps:
+      - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: { pattern: "scene-*", path: frames, merge-multiple: true }
+      - run: |
+          [ "$(ls frames | wc -l)" = 300 ]
+          ffmpeg -v error -framerate 30 -i frames/f_%04d.png -c:v libx264 -preset slow -crf 12 -pix_fmt yuv444p scene_src.mp4
+          cp frames/f_0000.png scene_f0000.png
+          gh release view "lf-$EP" -R "$R" >/dev/null 2>&1 || gh release create "lf-$EP" -R "$R" --title "lf-$EP" --notes "procedural scene and music"
+          gh release upload "lf-$EP" scene_src.mp4 scene_f0000.png -R "$R" --clobber
+  part:
+    needs: [plan, scene, pack]
+    if: always() && needs.plan.outputs.ep != '' && (needs.plan.outputs.scene == 'done' || needs.pack.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env: { EP: "${{ needs.plan.outputs.ep }}" }
+    strategy: { max-parallel: 6, matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg fonts-liberation >/dev/null && pip install -q numpy==1.26.4 scipy==1.12.0 pillow==10.4.0
+      - run: |
+          F="longform/episodes/$EP.json"
+          NAME=$(python -c "import json;print(json.load(open('$F'))['name'])"); MIN=$(python -c "import json;print(json.load(open('$F'))['minutes'])")
+          mkdir -p assets out/longform/video && gh release download "lf-$EP" -R "$R" -D assets -p scene_src.mp4
+          for s in $(python -c "import json;print(' '.join(json.load(open('$F'))['songs']))"); do python longform/loopgen.py "$s" --seed 7; done
+          EXTRA=""; [ "${{ matrix.part }}" = 0 ] && EXTRA="--audio_out out/longform/video/$NAME.m4a"
+          python longform/produce.py --minutes "$MIN" --name "$NAME" --scene_video assets/scene_src.mp4 --cpu --part ${{ matrix.part }} --parts $PARTS --episode "$EP" $EXTRA
+          cd out/longform/video; FILES="${NAME}_part${{ matrix.part }}.mp4"
+          [ "${{ matrix.part }}" = 0 ] && FILES="$FILES $NAME.m4a ${NAME}_tracklist.txt"
+          gh release upload "lf-$EP" $FILES -R "$R" --clobber
+  done:
+    needs: [plan, part]
+    if: always() && needs.part.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo $PARTS > complete.txt && gh release upload "lf-${{ needs.plan.outputs.ep }}" complete.txt -R "$R" --clobber
