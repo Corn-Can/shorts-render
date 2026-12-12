@@ -1,0 +1,84 @@
+name: video
+on:
+  workflow_call:
+    inputs:
+      name: { type: string, required: true }
+      script: { type: string, required: true }
+      args: { type: string, required: true }
+permissions: { contents: write }
+env:
+  OUT: out/bl-${{ inputs.name }}
+  LIBGL_ALWAYS_SOFTWARE: "1"
+  GALLIUM_DRIVER: llvmpipe
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs: { ok: "${{ steps.c.outputs.ok }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 >/dev/null
+      - uses: actions/cache@v4
+        with: { path: blender-bin, key: blender-4.0.2 }
+      - run: |
+          if [ ! -x blender-bin/blender ]; then
+            curl -fsSL https://download.blender.org/release/Blender4.0/blender-4.0.2-linux-x64.tar.xz -o b.tar.xz
+            mkdir -p blender-bin && tar -xf b.tar.xz -C blender-bin --strip-components=1 && rm b.tar.xz
+          fi
+      - id: c
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ "${{ inputs.script }}" = eggcut ]; then
+            xvfb-run -a blender-bin/blender -b --python blender/eggcut.py -- --out out/chk ${{ inputs.args }} --check 2>&1 | grep -E "^CHECK|Error|Traceback" | tee check.txt || true
+            if ! grep -q "^CHECK_OK" check.txt; then
+              gh release create "${{ inputs.name }}" check.txt -R "$GITHUB_REPOSITORY" --title "${{ inputs.name }} (rejected)" --notes "mesh check failed"
+              echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          fi
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+  render:
+    needs: check
+    if: needs.check.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix: { part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 >/dev/null
+      - uses: actions/cache@v4
+        with: { path: blender-bin, key: blender-4.0.2 }
+      - run: |
+          if [ ! -x blender-bin/blender ]; then
+            curl -fsSL https://download.blender.org/release/Blender4.0/blender-4.0.2-linux-x64.tar.xz -o b.tar.xz
+            mkdir -p blender-bin && tar -xf b.tar.xz -C blender-bin --strip-components=1 && rm b.tar.xz
+          fi
+      - run: |
+          set -o pipefail; nproc
+          xvfb-run -a -s "-screen 0 1280x720x24" blender-bin/blender -b --python "blender/${{ inputs.script }}.py" -- \
+            --out "$OUT" ${{ inputs.args }} --part ${{ matrix.part }} --parts 18 2>&1 | grep --line-buffered -E "^FRAME |^PART |RENDER_DONE|GPU_RENDERER|Error|Traceback|^  File"
+          FIRST=$(ls "$OUT/frames" | head -1 | sed 's/f_0*\([0-9]*\)\.png/\1/')
+          mkdir -p up; cp "$OUT/timeline.json" up/
+          ffmpeg -v error -framerate 30 -start_number "$FIRST" -i "$OUT/frames/f_%04d.png" -c:v libx264 -preset medium -crf 6 -pix_fmt yuv444p "up/part_${FIRST}.mkv"
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ inputs.name }}-${{ matrix.part }}", path: up, retention-days: 1 }
+  final:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg fonts-dejavu-core >/dev/null && pip install -q numpy==1.26.4 scipy==1.12.0 pillow==10.4.0 mido==1.3.2
+      - uses: actions/download-artifact@v4
+        with: { pattern: "${{ inputs.name }}-*", path: parts }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p "$OUT/frames"; cp "$(ls parts/*/timeline.json | head -1)" "$OUT/timeline.json"
+          for f in parts/*/part_*.mkv; do
+            N=$(basename "$f" .mkv); ffmpeg -v error -i "$f" -start_number "${N#part_}" "$OUT/frames/f_%04d.png"
+          done
+          GOT=$(ls "$OUT/frames" | wc -l); WANT=$(python -c "import json;print(json.load(open('$OUT/timeline.json'))['frames'])")
+          echo "frames $GOT / $WANT"; [ "$GOT" = "$WANT" ]
+          python blender/finish.py "$OUT"
+          gh release create "${{ inputs.name }}" "$OUT.mp4" "$OUT/timeline.json" -R "$GITHUB_REPOSITORY" --title "${{ inputs.name }}" --notes "procedural animation"

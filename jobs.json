@@ -1,0 +1,82 @@
+[
+ {
+  "name": "eggcut-mango-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "mango",
+   "--variant",
+   "66"
+  ]
+ },
+ {
+  "name": "eggcut-millefiori-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "millefiori",
+   "--variant",
+   "67"
+  ]
+ },
+ {
+  "name": "eggcut-ammonite-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "ammonite",
+   "--variant",
+   "68"
+  ]
+ },
+ {
+  "name": "eggcut-watermelon_radish-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "watermelon_radish",
+   "--variant",
+   "69"
+  ]
+ },
+ {
+  "name": "eggcut-macaron-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "macaron",
+   "--variant",
+   "70"
+  ]
+ },
+ {
+  "name": "eggcut-banana-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "banana",
+   "--variant",
+   "71"
+  ]
+ },
+ {
+  "name": "eggcut-passion_fruit-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "passion_fruit",
+   "--variant",
+   "72"
+  ]
+ },
+ {
+  "name": "eggcut-onigiri-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "onigiri",
+   "--variant",
+   "73"
+  ]
+ }
+]
