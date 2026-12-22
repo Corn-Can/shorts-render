@@ -678,5 +678,105 @@
    "--variant",
    "133"
   ]
+ },
+ {
+  "name": "eggcut-jelly_donut-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "jelly_donut",
+   "--variant",
+   "134"
+  ]
+ },
+ {
+  "name": "eggcut-cream_puff-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "cream_puff",
+   "--variant",
+   "135"
+  ]
+ },
+ {
+  "name": "eggcut-hazelnut_praline-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "hazelnut_praline",
+   "--variant",
+   "136"
+  ]
+ },
+ {
+  "name": "eggcut-flan-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "flan",
+   "--variant",
+   "137"
+  ]
+ },
+ {
+  "name": "eggcut-bao_bun-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "bao_bun",
+   "--variant",
+   "138"
+  ]
+ },
+ {
+  "name": "eggcut-egg_yolk_pastry-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "egg_yolk_pastry",
+   "--variant",
+   "139"
+  ]
+ },
+ {
+  "name": "eggcut-pineapple_cake-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "pineapple_cake",
+   "--variant",
+   "140"
+  ]
+ },
+ {
+  "name": "eggcut-kitchen_sponge-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "kitchen_sponge",
+   "--variant",
+   "141"
+  ]
+ },
+ {
+  "name": "eggcut-caramel_bar-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "caramel_bar",
+   "--variant",
+   "142"
+  ]
+ },
+ {
+  "name": "eggcut-cake_pop-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "cake_pop",
+   "--variant",
+   "143"
+  ]
  }
 ]
