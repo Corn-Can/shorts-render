@@ -4387,6 +4387,345 @@ def make_cake_pop():
     return bm, o.m, n.m, "蛋糕棒棒球", "cake pop"
 
 
+# ---------- 2026-12-23 21:00 加（12 個）----------
+def _bar_x(R, LEN, verts=160):
+    """沿 X 軸躺著的圓柱（底部碰到 z=0）。"""
+    bpy.ops.mesh.primitive_cylinder_add(radius=R, depth=LEN, vertices=verts)
+    src = bpy.context.object
+    bm = bmesh.new()
+    bm.from_mesh(src.data)
+    bpy.data.objects.remove(src)
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2, 3, "Y"))
+    bmesh.ops.translate(bm, verts=bm.verts, vec=(0, 0, R))
+    bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if abs(e.verts[0].co.x - e.verts[1].co.x) > 1e-4], cuts=8)
+    return bm
+
+
+# ---------- 樹幹蛋糕（yule_log：聖誕節的巧克力樹幹捲、表面叉子劃出的樹皮紋、撒糖粉；切面是巧克力蛋糕捲著白色鮮奶油的螺旋，外面一圈厚甘納許） ----------
+def make_yule_log():
+    R, LEN = 0.38, 1.15
+    bm = _bar_x(R, LEN)
+    o = NT("yule_out", 0.45)
+    ang = o.math("ARCTAN2", o.math("SUBTRACT", o.z, R), o.y)
+    ridge = o.math("ABSOLUTE", o.math("SINE", o.math("MULTIPLY_ADD", o.noise(1.5, 3), 5.0, o.math("MULTIPLY", ang, 18.0))))
+    gan = o.ramp(o.math("MULTIPLY_ADD", ridge, 0.5, o.math("MULTIPLY", o.noise(8, 3), 0.5)),
+                 [(0.0, L([0.16, 0.08, 0.04])), (1.0, L([0.32, 0.18, 0.09]))])
+    sugar = o.math("MULTIPLY", step(o, o.z, R * 1.55), o.math("GREATER_THAN", o.noise(35, 4), 0.55))
+    o.color(o.mix(sugar, gan, L([0.97, 0.96, 0.95])))
+    o.bump(ridge, 0.5)
+    n = NT("yule_in", 0.6)
+    r = axis_r(n, "x", R, R)
+    th = n.math("DIVIDE", n.math("ADD", n.math("ARCTAN2", n.math("SUBTRACT", n.z, R), n.y), math.pi), 2 * math.pi)
+    spiral = n.math("FRACT", n.math("SUBTRACT", n.math("MULTIPLY", r, 3.5), th))
+    cream = n.math("LESS_THAN", spiral, 0.30)
+    sponge = n.ramp(n.noise(30, 3), [(0.0, L([0.30, 0.16, 0.08])), (1.0, L([0.40, 0.22, 0.11]))])
+    col = n.mix(cream, sponge, L([0.98, 0.96, 0.91]))
+    n.color(n.mix(step(n, r, 0.88), col, L([0.20, 0.10, 0.05])))
+    n.link(n.math("MULTIPLY_ADD", step(n, r, 0.88), -0.3, 0.65), n.p.inputs["Roughness"])
+    n.bump(n.math("ADD", n.math("MULTIPLY", cream, 0.3), n.math("MULTIPLY", n.noise(80, 3), 0.4)), 0.25)
+    return bm, o.m, n.m, "樹幹蛋糕", "yule log cake"
+
+
+# ---------- 肉桂捲（cinnamon_roll：金黃的圓麵包、頂上看得到捲紋和白色糖霜；切面每一刀都看得到一圈圈肉桂糖夾層） ----------
+def make_cinnamon_roll():
+    R, H = 0.44, 0.30
+    bm = mesh_cylinder(R, H, cuts=6)
+    o = NT("cinroll_out", 0.55)
+    r = o.math("DIVIDE", o.vec("LENGTH", o.vec("MULTIPLY", o.co, (1, 1, 0))), R)
+    th = o.math("DIVIDE", o.math("ADD", o.math("ARCTAN2", o.y, o.x), math.pi), 2 * math.pi)
+    spo = o.math("FRACT", o.math("SUBTRACT", o.math("MULTIPLY", r, 4.0), th))
+    dough = o.ramp(o.math("MULTIPLY_ADD", o.noise(8, 3), 0.4, o.math("MULTIPLY", spo, 0.6)),
+                   [(0.0, L([0.58, 0.32, 0.12])), (0.5, L([0.80, 0.54, 0.24])), (1.0, L([0.90, 0.68, 0.36]))])
+    icing = o.math("MULTIPLY", step(o, o.z, H * 0.92),
+                   o.math("LESS_THAN", o.math("ABSOLUTE", o.math("SINE", o.math("MULTIPLY_ADD", o.noise(2, 2), 4.0, o.math("MULTIPLY", o.x, 22.0)))), 0.35))
+    o.color(o.mix(icing, dough, L([0.98, 0.96, 0.92])))
+    o.bump(o.math("MULTIPLY_ADD", spo, 0.5, o.math("MULTIPLY", icing, 0.5)), 0.4)
+    n = NT("cinroll_in", 0.65)
+    rn = n.math("DIVIDE", n.vec("LENGTH", n.vec("MULTIPLY", n.co, (1, 1, 0))), R)
+    thn = n.math("DIVIDE", n.math("ADD", n.math("ARCTAN2", n.y, n.x), math.pi), 2 * math.pi)
+    sp = n.math("FRACT", n.math("SUBTRACT", n.math("MULTIPLY", n.math("MULTIPLY_ADD", n.noise(3, 2), 0.04, rn), 4.0), thn))
+    cin = n.math("LESS_THAN", sp, 0.16)
+    bread = n.ramp(n.noise(35, 3), [(0.0, L([0.94, 0.84, 0.64])), (1.0, L([0.98, 0.90, 0.72]))])
+    cinc = n.ramp(n.noise(20, 3), [(0.0, L([0.38, 0.18, 0.07])), (1.0, L([0.52, 0.26, 0.10]))])
+    col = n.mix(cin, bread, cinc)
+    col = n.mix(step(n, n.z, H * 0.95), col, L([0.97, 0.95, 0.90]))
+    n.color(n.mix(step(n, rn, 0.96), col, L([0.70, 0.44, 0.18])))
+    n.bump(n.math("ADD", n.math("MULTIPLY", cin, -0.4), n.math("MULTIPLY", n.noise(70, 3), 0.4)), 0.3)
+    return bm, o.m, n.m, "肉桂捲", "cinnamon roll"
+
+
+# ---------- 年輪蛋糕（baumkuchen：外面一層白糖霜；切面是一圈一圈像樹木年輪的金黃蛋糕層，每層之間一條烤得較深的線） ----------
+def make_baumkuchen():
+    R, H = 0.46, 0.42
+    bm = mesh_cylinder(R, H, cuts=8)
+    o = NT("baum_out", 0.35)
+    o.color(o.ramp(o.noise(12, 3), [(0.0, L([0.95, 0.93, 0.88])), (1.0, L([0.99, 0.98, 0.95]))]))
+    o.bump(o.noise(30, 4), 0.15)
+    n = NT("baum_in", 0.6)
+    r = n.math("DIVIDE", n.vec("LENGTH", n.vec("MULTIPLY", n.co, (1, 1, 0))), R)
+    rw = n.math("MULTIPLY_ADD", n.noise(2.0, 3), 0.03, r)
+    ring = n.math("FRACT", n.math("MULTIPLY", rw, 15.0))
+    line = n.math("GREATER_THAN", ring, 0.82)
+    cake = n.ramp(n.math("MULTIPLY_ADD", n.noise(30, 3), 0.3, n.math("MULTIPLY", ring, 0.7)),
+                  [(0.0, L([0.98, 0.84, 0.46])), (1.0, L([0.94, 0.74, 0.34]))])
+    col = n.mix(line, cake, L([0.62, 0.36, 0.12]))
+    col = n.mix(n.math("LESS_THAN", r, 0.12), col, L([0.88, 0.64, 0.30]))
+    n.color(n.mix(step(n, r, 0.96), col, L([0.97, 0.95, 0.90])))
+    n.bump(n.math("ADD", n.math("MULTIPLY", line, -0.4), n.math("MULTIPLY", n.noise(80, 3), 0.3)), 0.25)
+    return bm, o.m, n.m, "年輪蛋糕", "baumkuchen"
+
+
+# ---------- 黑森林蛋糕（black_forest：外面鮮奶油抹面＋巧克力碎片；切面是三層深色巧克力蛋糕、夾白色鮮奶油和一顆顆暗紅酒漬櫻桃） ----------
+def make_black_forest():
+    R, H = 0.58, 0.56
+    bm = mesh_cylinder(R, H, cuts=8)
+    o = NT("bforest_out", 0.5)
+    shav = o.math("MULTIPLY", o.math("LESS_THAN", o.math("DIVIDE", o.z, H), 0.45), o.math("GREATER_THAN", o.noise(18, 4), 0.52))
+    top_c = o.math("MULTIPLY", step(o, o.z, H * 0.97), o.math("LESS_THAN", o.voronoi(6), 0.10))
+    col = o.mix(shav, L([0.98, 0.96, 0.92]), L([0.22, 0.11, 0.05]))
+    o.color(o.mix(top_c, col, L([0.50, 0.03, 0.06])))
+    o.bump(o.math("MULTIPLY_ADD", shav, 0.6, o.math("MULTIPLY", o.noise(25, 4), 0.2)), 0.35)
+    n = NT("bforest_in", 0.7)
+    hz = n.math("MULTIPLY_ADD", n.noise(15, 2), 0.012, n.math("DIVIDE", n.z, H))
+    sp, cr = L([0.22, 0.11, 0.06]), L([0.98, 0.96, 0.92])
+    layers = n.ramp(hz, [(0.0, sp), (0.26, sp), (0.265, cr), (0.38, cr), (0.385, sp), (0.62, sp), (0.625, cr),
+                         (0.74, cr), (0.745, sp), (0.94, sp), (0.945, cr), (1.0, cr)])
+    cream_band = n.math("MAXIMUM", n.math("MULTIPLY", step(n, hz, 0.27), n.math("LESS_THAN", hz, 0.38)),
+                        n.math("MULTIPLY", step(n, hz, 0.63), n.math("LESS_THAN", hz, 0.74)))
+    cherry = n.math("MULTIPLY", cream_band, n.math("LESS_THAN", n.voronoi(9), 0.16))
+    col = n.mix(cherry, layers, n.ramp(n.noise(20, 2), [(0.0, L([0.38, 0.02, 0.05])), (1.0, L([0.55, 0.05, 0.08]))]))
+    r = n.vec("LENGTH", n.vec("MULTIPLY", n.co, (1, 1, 0)))
+    n.color(n.mix(n.math("GREATER_THAN", r, R - 0.035), col, L([0.98, 0.96, 0.92])))
+    n.link(n.math("MULTIPLY_ADD", cherry, -0.5, 0.7), n.p.inputs["Roughness"])
+    n.bump(n.math("ADD", n.math("MULTIPLY", cherry, 0.4), n.math("MULTIPLY", n.noise(90, 3), 0.3)), 0.25)
+    return bm, o.m, n.m, "黑森林蛋糕", "black forest cake"
+
+
+# ---------- 三明治（sandwich：方方的吐司；切面由下而上：吐司、火腿、起司、番茄、生菜、吐司，邊緣一圈烤色吐司邊） ----------
+def make_sandwich():
+    A, B, C = 0.46, 0.46, 0.24
+    ZC = C
+    bm = superellipsoid(A, B, C, e=0.25, zc=ZC)
+    o = NT("sand_out", 0.75)
+    o.color(o.ramp(o.noise(10, 4), [(0.0, L([0.66, 0.40, 0.16])), (1.0, L([0.82, 0.56, 0.26]))]))
+    o.bump(o.noise(45, 6), 0.4)
+    n = NT("sand_in", 0.6)
+    hz = n.math("MULTIPLY_ADD", n.noise(7, 3), 0.035, n.math("DIVIDE", n.z, 2 * C))
+    bread = n.ramp(n.noise(40, 3), [(0.0, L([0.96, 0.90, 0.76])), (1.0, L([0.99, 0.95, 0.84]))])
+    pores = n.math("LESS_THAN", n.voronoi(70), 0.08)
+    bread = n.mix(pores, bread, L([0.86, 0.78, 0.60]))
+    mid = n.math("MULTIPLY", step(n, n.z, 2 * C * 0.30), n.math("LESS_THAN", n.z, 2 * C * 0.70))
+    hz2 = n.math("DIVIDE", n.math("SUBTRACT", hz, 0.30), 0.40)
+    col = n.mix(mid, bread, n.ramp(hz2, [(0.0, L([0.92, 0.58, 0.56])), (0.25, L([0.92, 0.58, 0.56])),
+                                          (0.26, L([0.99, 0.80, 0.22])), (0.45, L([0.99, 0.80, 0.22])),
+                                          (0.46, L([0.86, 0.14, 0.10])), (0.72, L([0.86, 0.14, 0.10])),
+                                          (0.73, L([0.36, 0.72, 0.20])), (1.0, L([0.42, 0.78, 0.26]))]))
+    ax = n.math("DIVIDE", n.math("ABSOLUTE", n.x), A)
+    ay = n.math("DIVIDE", n.math("ABSOLUTE", n.y), B)
+    crust = n.math("MULTIPLY", n.math("SUBTRACT", 1.0, mid), step(n, n.math("MAXIMUM", ax, ay), 0.92))
+    n.color(n.mix(crust, col, L([0.72, 0.46, 0.20])))
+    n.link(n.math("MULTIPLY_ADD", mid, -0.3, 0.7), n.p.inputs["Roughness"])
+    n.bump(n.math("ADD", n.math("MULTIPLY", pores, -0.3), n.math("MULTIPLY", n.noise(60, 4), 0.3)), 0.25)
+    return bm, o.m, n.m, "三明治", "sandwich"
+
+
+# ---------- 鉛筆（pencil：六角形黃色鉛筆、一頭金屬套＋粉紅橡皮擦；切面是淺色木頭中間一根黑色筆芯，橡皮擦那頭是整塊粉紅） ----------
+def make_pencil():
+    R, LEN = 0.14, 1.25
+    bm = _bar_x(R, LEN, verts=6)
+    o = NT("pencil_out", 0.35)
+    ex = o.math("DIVIDE", o.x, LEN / 2)
+    eraser = step(o, ex, 0.86)
+    ferrule = o.math("MULTIPLY", step(o, ex, 0.72), o.math("LESS_THAN", ex, 0.86))
+    groove = o.math("ABSOLUTE", o.math("SINE", o.math("MULTIPLY", o.x, 160.0)))
+    paint = o.ramp(o.noise(20, 2), [(0.0, L([0.98, 0.76, 0.06])), (1.0, L([1.0, 0.82, 0.14]))])
+    col = o.mix(ferrule, paint, o.mix(groove, L([0.62, 0.62, 0.60]), L([0.85, 0.85, 0.82])))
+    o.color(o.mix(eraser, col, L([0.96, 0.52, 0.58])))
+    o.link(o.math("MULTIPLY_ADD", eraser, 0.5, o.math("MULTIPLY_ADD", ferrule, -0.15, 0.3)), o.p.inputs["Roughness"])
+    o.link(ferrule, o.p.inputs["Metallic"])
+    o.bump(o.math("MULTIPLY", ferrule, groove), 0.3)
+    n = NT("pencil_in", 0.6)
+    exn = n.math("DIVIDE", n.x, LEN / 2)
+    r = axis_r(n, "x", R, R)
+    core = n.math("LESS_THAN", r, 0.26)
+    grain = n.math("FRACT", n.math("MULTIPLY_ADD", n.noise(3, 2), 2.0, n.math("MULTIPLY", r, 9.0)))
+    wood = n.ramp(n.math("MULTIPLY_ADD", grain, 0.5, n.math("MULTIPLY", n.noise(30, 3), 0.5)),
+                  [(0.0, L([0.90, 0.72, 0.52])), (1.0, L([0.82, 0.60, 0.40]))])
+    col = n.mix(core, wood, L([0.10, 0.10, 0.11]))
+    col = n.mix(step(n, r, 0.90), col, L([0.98, 0.78, 0.08]))
+    col = n.mix(n.math("MULTIPLY", step(n, exn, 0.72), n.math("LESS_THAN", exn, 0.86)), col, L([0.78, 0.78, 0.76]))
+    n.color(n.mix(step(n, exn, 0.86), col, L([0.95, 0.55, 0.60])))
+    n.link(n.math("MULTIPLY_ADD", core, -0.35, 0.65), n.p.inputs["Roughness"])
+    n.bump(n.math("MULTIPLY", n.math("SUBTRACT", 1.0, core), grain), 0.2)
+    return bm, o.m, n.m, "鉛筆", "pencil"
+
+
+# ---------- 綠松石（turquoise：不規則的原礦、天藍到藍綠色，布滿蜘蛛網一樣的深褐色礦脈；切開後礦脈一路貫穿） ----------
+def make_turquoise():
+    A, B, C = 0.48, 0.38, 0.32
+    ZC = C * 0.95
+
+    def lump(u, y, z):
+        k = 1 + 0.10 * math.sin(3 * u + 1.0) * math.sin(2 * y + 0.5) + 0.06 * math.sin(5 * z + 2 * u)
+        return (A * u * k, B * y * k, ZC + C * z * k)
+    bm = mesh_from_sphere(lump, seg=160)
+
+    def body(m):
+        veins = m.math("LESS_THAN", m.math("ABSOLUTE", m.math("SUBTRACT", m.noise(5, 6), 0.5)), 0.018)
+        veins2 = m.math("LESS_THAN", m.math("ABSOLUTE", m.math("SUBTRACT", m.noise(11, 4), 0.5)), 0.010)
+        stone = m.ramp(m.math("MULTIPLY_ADD", m.noise(3, 3), 0.7, m.math("MULTIPLY", m.noise(14, 2), 0.3)),
+                       [(0.0, L([0.18, 0.62, 0.62])), (0.5, L([0.30, 0.74, 0.76])), (1.0, L([0.46, 0.82, 0.84]))])
+        v = m.math("MAXIMUM", veins, veins2)
+        m.color(m.mix(v, stone, L([0.26, 0.16, 0.08])))
+        m.bump(m.math("MULTIPLY", v, -1.0), 0.3)
+    o = NT("turq_out", 0.55)
+    body(o)
+    n = NT("turq_in", 0.25)
+    body(n)
+    return bm, o.m, n.m, "綠松石", "turquoise"
+
+
+# ---------- 紫水晶（amethyst：打磨過的雪佛龍紫水晶；切面是一層層 V 字形的深紫、淡紫、白色條紋） ----------
+def make_amethyst():
+    A, B, C = 0.50, 0.34, 0.30
+    ZC = C
+    bm = mesh_from_sphere(lambda u, y, z: (A * u, B * y, ZC + C * z), seg=160)
+
+    def body(m):
+        v = m.math("MULTIPLY_ADD", m.math("ABSOLUTE", m.x), 1.2, m.z)                 # V 字形
+        band = m.math("FRACT", m.math("MULTIPLY_ADD", m.noise(3, 3), 0.25, m.math("MULTIPLY", v, 9.0)))
+        m.color(m.ramp(band, [(0.0, L([0.30, 0.10, 0.48])), (0.35, L([0.52, 0.28, 0.70])),
+                              (0.62, L([0.78, 0.66, 0.88])), (0.80, L([0.96, 0.94, 0.97])), (1.0, L([0.36, 0.14, 0.54]))]))
+        m.bump(m.noise(40, 3), 0.05)
+    o = NT("amethyst_out", 0.12)
+    body(o)
+    n = NT("amethyst_in", 0.18)
+    body(n)
+    sss(n.m, 0.15, (0.06, 0.04, 0.08))
+    return bm, o.m, n.m, "紫水晶", "amethyst"
+
+
+# ---------- 巧克力豆餅乾（choc_chip_cookie：厚厚的軟餅乾、表面有裂痕和融化的巧克力豆；切面是邊緣金黃、中間比較淺的濕潤麵團，滿滿大塊巧克力） ----------
+def make_choc_chip_cookie():
+    R, C = 0.46, 0.15
+    ZC = C
+
+    def ck(u, y, z):
+        k = 1 + 0.04 * math.sin(6 * math.atan2(y, u + 1e-9))
+        return (R * u * k, R * y * k, ZC + C * (z if z > 0 else 0.7 * z))
+    bm = mesh_from_sphere(ck, seg=160)
+    o = NT("cookie_out", 0.7)
+    cracks = o.math("LESS_THAN", o.voronoi(7), 0.07)
+    base = o.ramp(o.math("MULTIPLY_ADD", o.noise(9, 4), 0.6, o.math("MULTIPLY", o.noise(2, 2), 0.4)),
+                  [(0.0, L([0.62, 0.38, 0.14])), (0.5, L([0.78, 0.52, 0.22])), (1.0, L([0.88, 0.66, 0.32]))])
+    chip_o = o.math("GREATER_THAN", o.noise(6, 2), 0.64)
+    col = o.mix(cracks, base, L([0.92, 0.76, 0.46]))
+    o.color(o.mix(chip_o, col, L([0.18, 0.09, 0.04])))
+    o.link(o.math("MULTIPLY_ADD", chip_o, -0.45, 0.7), o.p.inputs["Roughness"])
+    o.bump(o.math("MULTIPLY_ADD", cracks, -0.6, o.math("MULTIPLY_ADD", chip_o, 0.4, o.noise(30, 5))), 0.5)
+    n = NT("cookie_in", 0.75)
+    rn = ell_rn(n, R, R, C, ZC)
+    chip = n.math("GREATER_THAN", n.noise(6, 2), 0.64)
+    dough = n.ramp(n.math("MULTIPLY_ADD", n.noise(25, 3), 0.2, n.math("MULTIPLY", rn, 0.8)),
+                   [(0.0, L([0.92, 0.78, 0.52])), (0.7, L([0.86, 0.66, 0.38])), (1.0, L([0.70, 0.46, 0.20]))])
+    oats = n.math("LESS_THAN", n.voronoi(60), 0.08)
+    dough = n.mix(oats, dough, L([0.80, 0.60, 0.34]))
+    n.color(n.mix(chip, dough, n.ramp(n.noise(30, 2), [(0.0, L([0.16, 0.08, 0.04])), (1.0, L([0.24, 0.12, 0.06]))])))
+    n.link(n.math("MULTIPLY_ADD", chip, -0.45, 0.75), n.p.inputs["Roughness"])
+    n.bump(n.math("ADD", n.math("MULTIPLY", oats, -0.4), n.math("MULTIPLY", n.noise(70, 3), 0.4)), 0.3)
+    return bm, o.m, n.m, "巧克力豆餅乾", "chocolate chip cookie"
+
+
+# ---------- 義大利水果麵包（panettone：高高的圓筒、頂上烤成深褐色的蘑菇頭；切面是金黃鬆軟、拉絲的麵包，散落葡萄乾和橘色糖漬橙皮） ----------
+def make_panettone():
+    R, HL, HD = 0.40, 0.48, 0.24
+
+    def pt(u, y, z):
+        rr = math.hypot(u, y)
+        if z <= 0:                                                   # 下半部：直直的圓筒、底部平
+            f = rr ** -0.6 if rr > 1e-9 else 0.0
+            return (R * u * f, R * y * f, HL * (1 - (-z) ** 3))
+        return (R * u, R * y, HL + HD * z)                           # 上半部：圓頂
+    bm = mesh_from_sphere(pt, seg=160, rings=80)
+    o = NT("panet_out", 0.6)
+    dome = step(o, o.z, HL)
+    top = o.ramp(o.math("MULTIPLY_ADD", o.noise(8, 4), 0.6, o.math("MULTIPLY", o.noise(2, 2), 0.4)),
+                 [(0.0, L([0.30, 0.15, 0.05])), (0.5, L([0.45, 0.24, 0.08])), (1.0, L([0.58, 0.34, 0.12]))])
+    paper = o.ramp(o.math("ABSOLUTE", o.math("SINE", o.math("MULTIPLY", o.math("ARCTAN2", o.y, o.x), 40.0))),
+                   [(0.0, L([0.60, 0.40, 0.20])), (1.0, L([0.72, 0.52, 0.28]))])
+    o.color(o.mix(dome, paper, top))
+    o.bump(o.math("MULTIPLY_ADD", dome, o.noise(20, 6), o.math("MULTIPLY", o.math("SUBTRACT", 1.0, dome), 0.2)), 0.5)
+    n = NT("panet_in", 0.7)
+    holes = n.math("LESS_THAN", n.voronoi(35), 0.13)
+    crumb = n.ramp(n.noise(30, 3), [(0.0, L([0.98, 0.84, 0.48])), (1.0, L([1.0, 0.90, 0.58]))])
+    crumb = n.mix(holes, crumb, L([0.86, 0.68, 0.32]))
+    rais = n.math("GREATER_THAN", n.noise(9, 2), 0.70)
+    peel = n.math("LESS_THAN", n.noise(8, 2), 0.29)
+    col = n.mix(rais, crumb, L([0.22, 0.08, 0.06]))
+    col = n.mix(peel, col, L([0.96, 0.48, 0.08]))
+    r = n.math("DIVIDE", n.vec("LENGTH", n.vec("MULTIPLY", n.co, (1, 1, 0))), R)
+    crust = n.math("MAXIMUM", n.math("MULTIPLY", n.math("LESS_THAN", n.z, HL), step(n, r, 0.95)),
+                   step(n, n.z, HL + HD * 0.88))
+    n.color(n.mix(crust, col, L([0.50, 0.28, 0.10])))
+    n.link(n.math("MULTIPLY_ADD", n.math("MAXIMUM", rais, peel), -0.4, 0.7), n.p.inputs["Roughness"])
+    n.bump(n.math("ADD", n.math("MULTIPLY", holes, -0.6), n.math("MULTIPLY", n.noise(70, 3), 0.3)), 0.35)
+    return bm, o.m, n.m, "義大利水果麵包", "panettone"
+
+
+# ---------- 布里起司（brie：矮矮的圓餅、毛茸茸的白色外皮；切面是一圈白皮包著奶油色起司，越靠中間越軟、越亮） ----------
+def make_brie():
+    R, H = 0.50, 0.22
+    bm = mesh_cylinder(R, H, cuts=4)
+    o = NT("brie_out", 0.95)
+    o.color(o.ramp(o.noise(25, 6), [(0.0, L([0.90, 0.88, 0.82])), (0.6, L([0.97, 0.96, 0.92])), (1.0, L([0.99, 0.99, 0.97]))]))
+    o.bump(o.noise(60, 8), 0.5)
+    n = NT("brie_in", 0.4)
+    r = n.math("DIVIDE", n.vec("LENGTH", n.vec("MULTIPLY", n.co, (1, 1, 0))), R)
+    dz = n.math("DIVIDE", n.math("ABSOLUTE", n.math("SUBTRACT", n.z, H / 2)), H / 2)
+    edge = n.math("MAXIMUM", n.math("MULTIPLY", r, 1.0), dz)
+    rind = step(n, n.math("MULTIPLY_ADD", n.noise(20, 3), 0.02, edge), 0.965)
+    goo = n.math("LESS_THAN", n.math("MULTIPLY_ADD", n.noise(4, 2), 0.15, dz), 0.45)
+    paste = n.ramp(n.math("MULTIPLY_ADD", n.noise(10, 2), 0.3, n.math("MULTIPLY", edge, 0.7)),
+                   [(0.0, L([0.96, 0.74, 0.32])), (0.7, L([0.97, 0.82, 0.48])), (1.0, L([0.96, 0.86, 0.60]))])
+    holes = n.math("LESS_THAN", n.voronoi(45), 0.05)
+    paste = n.mix(holes, paste, L([0.84, 0.66, 0.30]))
+    n.color(n.mix(rind, paste, L([0.97, 0.96, 0.92])))
+    n.link(n.math("MULTIPLY_ADD", rind, 0.5, n.math("MULTIPLY_ADD", goo, -0.2, 0.4)), n.p.inputs["Roughness"])
+    n.bump(n.math("ADD", n.math("MULTIPLY", holes, -0.4), n.math("MULTIPLY", rind, n.noise(60, 6))), 0.3)
+    sss(n.m, 0.25, (0.08, 0.07, 0.04))
+    return bm, o.m, n.m, "布里起司", "brie cheese"
+
+
+# ---------- 銅鑼燒（dorayaki：兩片金褐色鬆餅夾起來，中間鼓鼓的；切面是上下兩層蓬鬆鬆餅、外緣烤色，中間厚厚一層紅豆餡，看得到整顆的豆子） ----------
+def make_dorayaki():
+    R, C = 0.46, 0.17
+    ZC = C
+    bm = mesh_from_sphere(lambda u, y, z: (R * u, R * y, ZC + C * z), seg=160)
+    o = NT("dora_out", 0.5)
+    nz = o.math("DIVIDE", o.math("SUBTRACT", o.z, ZC), C)
+    seam = o.math("LESS_THAN", o.math("ABSOLUTE", nz), 0.10)
+    face = o.ramp(o.math("MULTIPLY_ADD", o.noise(5, 3), 0.4, o.math("MULTIPLY", o.math("ABSOLUTE", nz), 0.6)),
+                  [(0.0, L([0.80, 0.56, 0.26])), (0.5, L([0.62, 0.34, 0.12])), (1.0, L([0.50, 0.26, 0.08]))])
+    o.color(o.mix(seam, face, L([0.94, 0.78, 0.48])))
+    o.bump(o.noise(40, 4), 0.2)
+    n = NT("dora_in", 0.65)
+    nzn = n.math("DIVIDE", n.math("SUBTRACT", n.math("MULTIPLY_ADD", n.noise(5, 2), 0.02, n.z), ZC), C)
+    rn = ell_rn(n, R, R, C, ZC)
+    bean = n.math("LESS_THAN", n.math("ABSOLUTE", nzn), n.math("MULTIPLY_ADD", rn, -0.40, 0.48))
+    pores = n.math("LESS_THAN", n.voronoi(80), 0.07)
+    cake = n.ramp(n.noise(30, 3), [(0.0, L([0.96, 0.82, 0.52])), (1.0, L([0.99, 0.88, 0.62]))])
+    cake = n.mix(pores, cake, L([0.88, 0.70, 0.40]))
+    whole = n.math("LESS_THAN", n.voronoi(22), 0.14)
+    paste = n.ramp(n.noise(25, 3), [(0.0, L([0.20, 0.07, 0.07])), (1.0, L([0.30, 0.11, 0.10]))])
+    paste = n.mix(whole, paste, L([0.38, 0.12, 0.12]))
+    col = n.mix(bean, cake, paste)
+    n.color(n.mix(step(n, rn, 0.95), col, L([0.58, 0.32, 0.10])))
+    n.link(n.math("MULTIPLY_ADD", bean, -0.3, 0.7), n.p.inputs["Roughness"])
+    n.bump(n.math("ADD", n.math("MULTIPLY", whole, 0.4), n.math("MULTIPLY", pores, -0.3)), 0.3)
+    return bm, o.m, n.m, "銅鑼燒", "dorayaki"
+
+
+
 
 OBJECTS = {"egg": make_egg, "watermelon": make_watermelon, "cake": make_cake,
            "orange": make_orange, "kiwi": make_kiwi, "avocado": make_avocado, "dragonfruit": make_dragonfruit,
@@ -4509,4 +4848,11 @@ OBJECTS = {"egg": make_egg, "watermelon": make_watermelon, "cake": make_cake,
            "hazelnut_praline": make_hazelnut_praline, "flan": make_flan,
            "bao_bun": make_bao_bun, "egg_yolk_pastry": make_egg_yolk_pastry,
            "pineapple_cake": make_pineapple_cake, "kitchen_sponge": make_kitchen_sponge,
-           "caramel_bar": make_caramel_bar, "cake_pop": make_cake_pop}
+           "caramel_bar": make_caramel_bar, "cake_pop": make_cake_pop,
+           # 2026-12-23 21:00 加
+           "yule_log": make_yule_log, "cinnamon_roll": make_cinnamon_roll,
+           "baumkuchen": make_baumkuchen, "black_forest": make_black_forest,
+           "sandwich": make_sandwich, "pencil": make_pencil,
+           "turquoise": make_turquoise, "amethyst": make_amethyst,
+           "choc_chip_cookie": make_choc_chip_cookie, "panettone": make_panettone,
+           "brie": make_brie, "dorayaki": make_dorayaki}
