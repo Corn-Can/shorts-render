@@ -1018,5 +1018,125 @@
    "--variant",
    "167"
   ]
+ },
+ {
+  "name": "eggcut-cara_cara-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "cara_cara",
+   "--variant",
+   "168"
+  ]
+ },
+ {
+  "name": "eggcut-yellow_dragonfruit-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "yellow_dragonfruit",
+   "--variant",
+   "175"
+  ]
+ },
+ {
+  "name": "eggcut-tangerine-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "tangerine",
+   "--variant",
+   "169"
+  ]
+ },
+ {
+  "name": "eggcut-radicchio-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "radicchio",
+   "--variant",
+   "179"
+  ]
+ },
+ {
+  "name": "eggcut-green_zebra-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "green_zebra",
+   "--variant",
+   "174"
+  ]
+ },
+ {
+  "name": "eggcut-ametrine-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "ametrine",
+   "--variant",
+   "176"
+  ]
+ },
+ {
+  "name": "eggcut-yuzu-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "yuzu",
+   "--variant",
+   "170"
+  ]
+ },
+ {
+  "name": "eggcut-star_apple-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "star_apple",
+   "--variant",
+   "171"
+  ]
+ },
+ {
+  "name": "eggcut-emerald-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "emerald",
+   "--variant",
+   "177"
+  ]
+ },
+ {
+  "name": "eggcut-glass_marble-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "glass_marble",
+   "--variant",
+   "178"
+  ]
+ },
+ {
+  "name": "eggcut-bitter_melon-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "bitter_melon",
+   "--variant",
+   "172"
+  ]
+ },
+ {
+  "name": "eggcut-butternut-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "butternut",
+   "--variant",
+   "173"
+  ]
  }
 ]

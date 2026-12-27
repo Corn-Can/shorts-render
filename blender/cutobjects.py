@@ -5055,6 +5055,284 @@ def make_watermelon_tourmaline():
 
 
 
+# ---------- 紅肉臍橙（cara cara：橙皮、粉紅紅色果肉，11 瓣） ----------
+def make_cara_cara():
+    return citrus("caracara", 0.54, 0.50, ([0.96, 0.52, 0.08], [1.0, 0.62, 0.14]), [1.0, 0.94, 0.86],
+                  [0.99, 0.50, 0.42], [0.92, 0.32, 0.30], 11, "紅肉臍橙", "cara cara orange")
+
+
+# ---------- 椪柑（扁扁的深橘色，10 瓣） ----------
+def make_tangerine():
+    A, R = 0.46, 0.46
+    ZC = R * 0.95 * 0.80
+
+    def tang(u, y, z):                     # 上下扁的柑
+        k = 1 + 0.03 * math.cos(10 * math.atan2(y, u))
+        return (A * u * k, R * y * k, ZC + R * 0.95 * 0.80 * z)
+    bm, o, n, zh, en = citrus("tangerine", A, R, ([0.95, 0.40, 0.04], [1.0, 0.50, 0.08]), [1.0, 0.86, 0.62],
+                              [1.0, 0.62, 0.12], [0.96, 0.48, 0.06], 10, "椪柑", "tangerine", shape=tang)
+    return bm, o, n, zh, en
+
+
+# ---------- 柚子（yuzu：凹凸的檸檬黃皮、淡黃果肉＋很多白色籽，9 瓣） ----------
+def make_yuzu():
+    A, R = 0.48, 0.46
+    ZC = R * 0.95
+
+    def yz(u, y, z):
+        bump = 1 + 0.025 * math.sin(9 * u) * math.sin(11 * y) * math.sin(7 * z)
+        return (A * u * bump, R * y * bump, ZC + R * 0.95 * z * bump)
+    bm = mesh_from_sphere(yz)
+    o = NT("yuzu_peel", 0.45)
+    o.color(o.ramp(o.noise(6, 4), [(0.0, L([0.86, 0.78, 0.08])), (1.0, L([1.0, 0.88, 0.18]))]))
+    o.bump(o.math("ADD", o.voronoi(45), o.math("MULTIPLY", o.noise(12), 0.6)), 0.35)
+    n = NT("yuzu_in", 0.3)
+    rn = ell_rn(n, A, R, R * 0.95, ZC)
+    ang = n.math("ARCTAN2", n.math("SUBTRACT", n.z, ZC), n.y)
+    seg = n.math("ABSOLUTE", n.math("SINE", n.math("MULTIPLY", ang, 4.5)))
+    ra = axis_r(n, "x", ZC, R)
+    memb = n.math("MAXIMUM", n.math("LESS_THAN", seg, 0.06), n.math("LESS_THAN", ra, 0.12))
+    juice = n.ramp(n.math("MULTIPLY_ADD", n.voronoi(30), 0.6, n.math("MULTIPLY", n.noise(12), 0.3)),
+                   [(0.0, L([1.0, 0.94, 0.55])), (1.0, L([0.98, 0.86, 0.36]))])
+    seeds = n.math("MULTIPLY", n.math("MULTIPLY", step(n, ra, 0.16), n.math("LESS_THAN", ra, 0.45)),
+                   n.math("LESS_THAN", n.voronoi(11), 0.12))
+    flesh = n.mix(seeds, n.mix(memb, juice, L([1.0, 0.97, 0.86])), L([0.97, 0.95, 0.85]))
+    n.color(n.mix(step(n, rn, 0.95), n.mix(step(n, rn, 0.82), flesh, L([1.0, 0.97, 0.84])), L([0.98, 0.86, 0.16])))
+    n.bump(n.voronoi(30), 0.3)
+    sss(n.m, 0.15)
+    return bm, o.m, n.m, "日本柚子", "yuzu"
+
+
+# ---------- 星蘋果（star apple：紫皮；橫切面外圈紫、白果肉，中間 8 角星形的透明果凍＋黑籽） ----------
+def make_star_apple():
+    R = 0.48
+    ZC = R * 0.92
+    bm = mesh_from_sphere(lambda u, y, z: (R * u, R * y, ZC + R * 0.92 * z))
+    o = NT("starapple_skin", 0.2)
+    o.color(o.ramp(o.noise(4, 3), [(0.0, L([0.26, 0.06, 0.20])), (0.6, L([0.40, 0.10, 0.30])), (1.0, L([0.50, 0.20, 0.36]))]))
+    o.bump(o.noise(40), 0.03)
+    n = NT("starapple_in", 0.3)
+    rn = ell_rn(n, R, R, R * 0.92, ZC)
+    rxy = n.vec("LENGTH", n.vec("MULTIPLY", n.co, (1, 1, 0)))
+    ang = n.math("ARCTAN2", n.y, n.x)
+    star = n.math("MULTIPLY_ADD", n.math("ABSOLUTE", n.math("COSINE", n.math("MULTIPLY", ang, 4.0))), 0.22, 0.10)
+    jelly = n.math("LESS_THAN", n.math("DIVIDE", rxy, R), star)
+    seeds = n.math("MULTIPLY", jelly, n.math("MULTIPLY", step(n, n.math("DIVIDE", rxy, R), 0.12), n.math("LESS_THAN", n.voronoi(16), 0.10)))
+    flesh = n.ramp(rn, [(0.0, L([0.96, 0.92, 0.95])), (0.62, L([0.93, 0.86, 0.92])), (0.72, L([0.75, 0.42, 0.66])),
+                        (0.90, L([0.55, 0.18, 0.46])), (1.0, L([0.40, 0.10, 0.30]))])
+    col = n.mix(jelly, flesh, L([0.98, 0.94, 0.98]))
+    col = n.mix(seeds, col, L([0.10, 0.06, 0.04]))
+    n.color(n.mix(step(n, rn, 0.97), col, L([0.30, 0.06, 0.22])))
+    sss(n.m, 0.3, (0.08, 0.06, 0.08))
+    n.bump(n.math("ADD", n.math("MULTIPLY", jelly, 0.3), n.noise(60)), 0.1)
+    return bm, o.m, n.m, "星蘋果", "star apple"
+
+
+# ---------- 山苦瓜（熟的：長條、疙瘩綠皮；切面綠色外圈、白色海綿中心＋鮮紅籽） ----------
+def make_bitter_melon():
+    A, R = 0.82, 0.25
+    ZC = R
+
+    def bm_(u, y, z):
+        k = (1 - 0.45 * abs(u) ** 3) * (1 + 0.05 * math.cos(10 * math.atan2(z, y)))
+        return (A * u, R * y * k, ZC + R * z * k)
+    bm = mesh_from_sphere(bm_, seg=160)
+    o = NT("goya_skin", 0.3)
+    o.color(o.ramp(o.noise(4, 3), [(0.0, L([0.18, 0.48, 0.10])), (1.0, L([0.36, 0.66, 0.16]))]))
+    o.bump(o.math("LESS_THAN", o.voronoi(22), 0.35), 0.6)
+    n = NT("goya_in", 0.35)
+    ra = n.math("MULTIPLY_ADD", n.noise(5, 2), 0.05, axis_r(n, "x", ZC, R))
+    ang = n.math("ARCTAN2", n.math("SUBTRACT", n.z, ZC), n.y)
+    seedring = n.math("MULTIPLY", n.math("MULTIPLY", step(n, ra, 0.18), n.math("LESS_THAN", ra, 0.52)),
+                      n.math("GREATER_THAN", n.math("ABSOLUTE", n.math("SINE", n.math("MULTIPLY", ang, 3.0))), 0.55))
+    seeds = n.math("MULTIPLY", seedring, n.math("LESS_THAN", n.voronoi(9), 0.32))
+    wall = n.ramp(ra, [(0.0, L([0.96, 0.95, 0.88])), (0.55, L([0.92, 0.94, 0.80])), (0.62, L([0.70, 0.86, 0.48])),
+                       (0.88, L([0.40, 0.70, 0.22])), (1.0, L([0.22, 0.52, 0.12]))])
+    col = n.mix(seeds, wall, L([0.90, 0.08, 0.10]))
+    n.color(col)
+    sss(n.m, 0.3, (0.08, 0.08, 0.05))
+    n.bump(n.math("ADD", n.math("MULTIPLY", seeds, 0.4), n.noise(60)), 0.15)
+    return bm, o.m, n.m, "山苦瓜", "bitter melon"
+
+
+# ---------- 奶油南瓜（butternut：花生形、米色皮；切面亮橘果肉，下半球有籽腔） ----------
+def make_butternut():
+    A, R = 0.80, 0.30
+    ZC = R * 1.1
+
+    def bn(u, y, z):
+        w = 0.62 + 0.38 * (0.5 + 0.5 * math.tanh(3.0 * (u + 0.1)))   # 右端（籽腔那頭）比較胖
+        return (A * u, R * y * w * 1.1, ZC + R * z * w * 1.1)
+    bm = mesh_from_sphere(bn, seg=160)
+    o = NT("butternut_skin", 0.45)
+    o.color(o.ramp(o.noise(5, 3), [(0.0, L([0.86, 0.66, 0.40])), (1.0, L([0.94, 0.76, 0.50]))]))
+    o.bump(o.noise(50), 0.05)
+    n = NT("butternut_in", 0.4)
+    q = n.vec("MULTIPLY", n.vec("SUBTRACT", n.co, (A * 0.55, 0, ZC)), (1 / 0.20, 1 / 0.13, 1 / 0.13))
+    cav = n.math("MULTIPLY_ADD", n.noise(6, 3), 0.25, n.vec("LENGTH", q))
+    seeds = n.math("MULTIPLY", n.math("LESS_THAN", cav, 1.0), n.math("LESS_THAN", n.voronoi(14), 0.07))
+    fib = n.ramp(n.noise(20), [(0.0, L([0.98, 0.58, 0.10])), (1.0, L([0.96, 0.68, 0.26]))])
+    flesh = n.ramp(n.math("MULTIPLY_ADD", n.noise(8), 0.1, axis_r(n, "x", ZC, R * 1.1)),
+                   [(0.0, L([1.0, 0.52, 0.04])), (0.93, L([0.99, 0.48, 0.03])), (1.0, L([0.94, 0.66, 0.28]))])
+    col = n.mix(n.math("LESS_THAN", cav, 1.0), flesh, fib)
+    col = n.mix(seeds, col, L([0.96, 0.90, 0.70]))
+    n.color(col)
+    sss(n.m, 0.2, (0.10, 0.06, 0.02))
+    n.bump(n.noise(70), 0.1)
+    return bm, o.m, n.m, "奶油南瓜", "butternut squash"
+
+
+# ---------- 綠斑馬番茄（綠黃條紋皮；切面翠綠果肉、黃綠果膠＋籽） ----------
+def make_green_zebra():
+    R = 0.50
+    ZC = R * 0.82
+
+    def tom(u, y, z):
+        lobe = 1 + 0.05 * math.cos(4 * math.atan2(y, u))
+        return (R * u * lobe, R * y * lobe, ZC + R * 0.80 * z)
+    bm = mesh_from_sphere(tom)
+    o = NT("gzebra_skin", 0.15)
+    ang0 = o.math("ARCTAN2", o.y, o.x)
+    stripe = o.math("GREATER_THAN", o.math("SINE", o.math("MULTIPLY_ADD", o.noise(3, 3), 2.0, o.math("MULTIPLY", ang0, 9.0))), 0.1)
+    o.color(o.mix(stripe, L([0.42, 0.66, 0.12]), L([0.86, 0.84, 0.22])))
+    o.bump(o.noise(30), 0.03)
+    n = NT("gzebra_in", 0.25)
+    rn = ell_rn(n, R, R, R * 0.80, ZC)
+    ang = n.math("ARCTAN2", n.y, n.x)
+    lob = n.math("ABSOLUTE", n.math("SINE", n.math("MULTIPLY", ang, 2.0)))          # 4 個子房
+    loc = n.math("MULTIPLY", n.math("GREATER_THAN", lob, 0.35), n.math("MULTIPLY", step(n, rn, 0.22), n.math("LESS_THAN", rn, 0.72)))
+    seeds = n.math("MULTIPLY", loc, n.math("LESS_THAN", n.voronoi(30), 0.10))
+    wall = n.ramp(n.noise(10), [(0.0, L([0.40, 0.72, 0.12])), (1.0, L([0.52, 0.80, 0.18]))])
+    gel = n.ramp(n.noise(14), [(0.0, L([0.78, 0.86, 0.30])), (1.0, L([0.88, 0.92, 0.42]))])
+    col = n.mix(seeds, n.mix(loc, wall, gel), L([0.95, 0.92, 0.60]))
+    n.color(n.mix(step(n, rn, 0.97), col, L([0.60, 0.72, 0.16])))
+    sss(n.m, 0.2, (0.06, 0.12, 0.03))
+    n.bump(n.noise(60), 0.1)
+    return bm, o.m, n.m, "綠斑馬番茄", "green zebra tomato"
+
+
+# ---------- 黃火龍果（黃皮綠尖鱗片；切面白果肉＋黑籽，比紅白火龍果籽大） ----------
+def make_yellow_dragonfruit():
+    A, B = 0.50, 0.38
+    ZC = B * 0.97
+    bm = mesh_from_sphere(lambda u, y, z: (A * u, B * y * (1 - 0.15 * abs(u) ** 4), ZC + B * z * (1 - 0.15 * abs(u) ** 4)))
+    o = NT("ydragon_skin", 0.3)
+    v = o.voronoi(6)
+    o.color(o.ramp(v, [(0.0, L([0.98, 0.84, 0.10])), (0.75, L([0.95, 0.78, 0.08])), (0.9, L([0.70, 0.72, 0.15])), (1.0, L([0.40, 0.62, 0.12]))]))
+    o.bump(v, 0.5)
+    n = NT("ydragon_in", 0.4)
+    rn = ell_rn(n, A, B, B, ZC)
+    seeds = n.math("LESS_THAN", n.voronoi(26), 0.15)
+    flesh = n.mix(seeds, n.ramp(n.noise(8), [(0.0, L([0.99, 0.98, 0.95])), (1.0, L([0.95, 0.94, 0.90]))]), L([0.04, 0.03, 0.03]))
+    n.color(n.mix(step(n, rn, 0.95), flesh, L([0.98, 0.86, 0.20])))
+    sss(n.m, 0.2)
+    n.bump(n.noise(80), 0.15)
+    return bm, o.m, n.m, "黃火龍果", "yellow dragon fruit"
+
+
+# ---------- 紫黃晶（ametrine：同一顆水晶一半紫、一半黃，V 字成長紋） ----------
+def make_ametrine():
+    A, B, C = 0.50, 0.34, 0.30
+    ZC = C
+    bm = mesh_from_sphere(lambda u, y, z: (A * u, B * y, ZC + C * z), seg=160)
+
+    def body(m):
+        v = m.math("MULTIPLY_ADD", m.math("ABSOLUTE", m.y), 1.3, m.z)
+        band = m.math("FRACT", m.math("MULTIPLY_ADD", m.noise(3, 3), 0.25, m.math("MULTIPLY", v, 8.0)))
+        purple = m.ramp(band, [(0.0, L([0.34, 0.12, 0.52])), (0.5, L([0.60, 0.36, 0.78])), (0.8, L([0.90, 0.84, 0.96])), (1.0, L([0.40, 0.16, 0.58]))])
+        gold = m.ramp(band, [(0.0, L([0.92, 0.58, 0.08])), (0.5, L([1.0, 0.78, 0.24])), (0.8, L([1.0, 0.95, 0.80])), (1.0, L([0.94, 0.62, 0.10]))])
+        side = m.ramp(m.math("MULTIPLY_ADD", m.noise(5, 3), 0.25, m.math("MULTIPLY_ADD", m.x, 1.2, 0.5)),
+                      [(0.0, L([0.0, 0.0, 0.0])), (0.45, L([0.0, 0.0, 0.0])), (0.55, L([1.0, 1.0, 1.0])), (1.0, L([1.0, 1.0, 1.0]))])
+        m.color(m.mix(side, purple, gold))
+        m.bump(m.noise(40, 3), 0.05)
+    o = NT("ametrine_out", 0.12)
+    body(o)
+    n = NT("ametrine_in", 0.15)
+    body(n)
+    sss(n.m, 0.15, (0.06, 0.05, 0.06))
+    return bm, o.m, n.m, "紫黃晶", "ametrine"
+
+
+# ---------- 祖母綠原石（六角柱；切面深淺綠色六角環帶） ----------
+def make_emerald():
+    R, A = 0.30, 0.48
+    ZC = R * 0.90
+
+    def hexp(u, y, z):
+        d = math.hypot(y, z)
+        if d < 1e-9:
+            return (A * math.copysign(1.0, u), 0.0, ZC)
+        th = math.atan2(z, y) + 0.37
+        hexk = math.cos(math.pi / 6) / math.cos(((th + math.pi / 6) % (math.pi / 3)) - math.pi / 6)
+        k = R * (0.7 * hexk + 0.3) * d ** 0.4 / d
+        return (A * math.copysign(abs(u) ** 0.4, u), y * k, ZC + z * k)
+    bm = mesh_from_sphere(hexp, seg=128, rings=96)
+    o = NT("emerald_out", 0.15)
+    o.color(o.ramp(o.noise(4, 4), [(0.0, L([0.02, 0.32, 0.16])), (0.6, L([0.06, 0.50, 0.26])), (1.0, L([0.30, 0.66, 0.42]))]))
+    o.bump(o.math("ABSOLUTE", o.math("SINE", o.math("MULTIPLY_ADD", o.noise(2, 2), 3.0, o.math("MULTIPLY", o.x, 110.0)))), 0.15)
+    n = NT("emerald_in", 0.06)
+    ra = n.math("MULTIPLY_ADD", n.noise(4, 2), 0.05, axis_r(n, "x", ZC, R))
+    band = n.math("FRACT", n.math("MULTIPLY", ra, 5.0))
+    col = n.ramp(band, [(0.0, L([0.02, 0.42, 0.22])), (0.5, L([0.10, 0.70, 0.40])), (0.8, L([0.45, 0.88, 0.62])), (1.0, L([0.03, 0.46, 0.24]))])
+    n.color(col)
+    sss(n.m, 0.4, (0.04, 0.12, 0.06))
+    n.bump(n.noise(50, 2), 0.04)
+    return bm, o.m, n.m, "祖母綠原石", "emerald"
+
+
+# ---------- 大彈珠（玻璃球，裡面有彩色螺旋帶：橘、藍、白三色扭在一起） ----------
+def make_glass_marble():
+    R = 0.45
+    ZC = R
+    bm = mesh_from_sphere(lambda u, y, z: (R * u, R * y, ZC + R * z))
+
+    def body(m):
+        ang = m.math("ARCTAN2", m.y, m.x)
+        tw = m.math("MULTIPLY_ADD", m.math("SUBTRACT", m.z, ZC), 9.0, m.math("MULTIPLY", ang, 3.0))
+        tw = m.math("MULTIPLY_ADD", m.noise(3, 2), 1.2, tw)
+        rxy = m.math("DIVIDE", m.vec("LENGTH", m.vec("MULTIPLY", m.co, (1, 1, 0))), R)
+        ribbon = m.math("MULTIPLY", m.math("GREATER_THAN", m.math("SINE", tw), 0.55), m.math("LESS_THAN", rxy, 0.75))
+        hue = m.math("FRACT", m.math("MULTIPLY", tw, 0.159))
+        rc = m.ramp(hue, [(0.0, L([1.0, 0.42, 0.06])), (0.33, L([1.0, 0.42, 0.06])), (0.34, L([0.08, 0.36, 0.92])),
+                          (0.66, L([0.08, 0.36, 0.92])), (0.67, L([0.97, 0.97, 0.97])), (1.0, L([0.97, 0.97, 0.97]))])
+        glass = m.ramp(rxy, [(0.0, L([0.70, 0.90, 0.92])), (1.0, L([0.50, 0.78, 0.82]))])
+        m.color(m.mix(ribbon, glass, rc))
+    o = NT("marble_out", 0.03)
+    body(o)
+    n = NT("marble_in", 0.05)
+    body(n)
+    sss(n.m, 0.2, (0.06, 0.06, 0.06))
+    return bm, o.m, n.m, "大彈珠", "giant marble"
+
+
+# ---------- 紅菊苣（radicchio：深紅葉片＋白色葉脈；切面紅白相間的層層皺褶） ----------
+def make_radicchio():
+    R = 0.46
+    ZC = R * 0.95
+    bm = mesh_from_sphere(lambda u, y, z: (R * u, R * y, ZC + R * 0.95 * z * (1 + 0.08 * max(0.0, z))))
+    o = NT("radicchio_leaf", 0.3)
+    ang = o.math("ARCTAN2", o.y, o.x)
+    vein = o.math("LESS_THAN", o.math("ABSOLUTE", o.math("SINE", o.math("MULTIPLY_ADD", o.noise(3, 2), 2.0, o.math("MULTIPLY", ang, 9.0)))), 0.08)
+    o.color(o.mix(vein, o.ramp(o.noise(5, 3), [(0.0, L([0.50, 0.04, 0.14])), (1.0, L([0.66, 0.08, 0.20]))]), L([0.96, 0.92, 0.94])))
+    o.bump(o.math("ADD", o.math("MULTIPLY", vein, 0.5), o.noise(25)), 0.2)
+    n = NT("radicchio_in", 0.35)
+    rn = ell_rn(n, R, R, R * 0.95, ZC)
+    wob = n.math("MULTIPLY_ADD", n.noise(2.5, 3), 0.28, rn)
+    wob = n.math("MULTIPLY_ADD", n.noise(7.0, 4), 0.10, wob)
+    layer = n.math("FRACT", n.math("MULTIPLY", wob, 9.0))
+    white = n.math("LESS_THAN", layer, 0.42)
+    red = n.ramp(n.math("MULTIPLY_ADD", n.noise(9), 0.2, rn), [(0.0, L([0.62, 0.06, 0.18])), (1.0, L([0.75, 0.10, 0.24]))])
+    col = n.mix(white, red, L([0.97, 0.95, 0.95]))
+    rxy = n.vec("LENGTH", n.vec("MULTIPLY", n.co, (1, 1, 0)))
+    core = n.math("MULTIPLY", n.math("LESS_THAN", rxy, n.math("MULTIPLY_ADD", n.math("SUBTRACT", ZC + 0.12, n.z), 0.22, 0.03)),
+                  n.math("LESS_THAN", n.z, ZC + 0.12))
+    col = n.mix(core, col, L([0.97, 0.96, 0.92]))
+    n.color(n.mix(step(n, rn, 0.97), col, L([0.55, 0.05, 0.16])))
+    sss(n.m, 0.2, (0.1, 0.05, 0.06))
+    n.bump(n.math("ADD", n.math("MULTIPLY", white, 0.3), n.noise(80)), 0.15)
+    return bm, o.m, n.m, "紅菊苣", "radicchio"
+
+
 OBJECTS = {"egg": make_egg, "watermelon": make_watermelon, "cake": make_cake,
            "orange": make_orange, "kiwi": make_kiwi, "avocado": make_avocado, "dragonfruit": make_dragonfruit,
            "cheese": make_cheese, "bread": make_bread, "rainbow_cake": make_rainbow_cake, "geode": make_geode,
@@ -5190,4 +5468,11 @@ OBJECTS = {"egg": make_egg, "watermelon": make_watermelon, "cake": make_cake,
            "red_dragonfruit": make_red_dragonfruit, "beetroot": make_beetroot,
            "prickly_pear": make_prickly_pear, "tamarillo": make_tamarillo,
            "green_cabbage": make_green_cabbage, "rambutan": make_rambutan,
-           "cricket_ball": make_cricket_ball, "watermelon_tourmaline": make_watermelon_tourmaline}
+           "cricket_ball": make_cricket_ball, "watermelon_tourmaline": make_watermelon_tourmaline,
+           # 2026-12-27 15:00 加（依切割排行：柑橘、鮮豔蔬果、寶石、分層球）
+           "cara_cara": make_cara_cara, "tangerine": make_tangerine,
+           "yuzu": make_yuzu, "star_apple": make_star_apple,
+           "bitter_melon": make_bitter_melon, "butternut": make_butternut,
+           "green_zebra": make_green_zebra, "yellow_dragonfruit": make_yellow_dragonfruit,
+           "ametrine": make_ametrine, "emerald": make_emerald,
+           "glass_marble": make_glass_marble, "radicchio": make_radicchio}
