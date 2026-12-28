@@ -5333,6 +5333,212 @@ def make_radicchio():
     return bm, o.m, n.m, "紅菊苣", "radicchio"
 
 
+# ---------- 白蘭瓜（淡綠白皮；切面淺翠綠果肉＋中間籽腔） ----------
+def make_honeydew():
+    A, B, C = 0.50, 0.46, 0.43
+    ZC = C
+    bm = mesh_from_sphere(lambda u, y, z: (A * u, B * y, ZC + C * z), seg=160)
+    o = NT("honeydew_skin", 0.3)
+    o.color(o.ramp(o.noise(3, 3), [(0.0, L([0.86, 0.88, 0.70])), (1.0, L([0.94, 0.94, 0.80]))]))
+    o.bump(o.noise(60, 2), 0.04)
+    n = NT("honeydew_in", 0.45)
+    rn = ell_rn(n, A, B, C, ZC)
+    rw = n.math("MULTIPLY_ADD", n.noise(5, 3), 0.04, rn)
+    flesh = n.ramp(rw, [(0.0, L([0.82, 0.92, 0.55])), (0.38, L([0.80, 0.92, 0.50])), (0.44, L([0.62, 0.88, 0.36])),
+                        (0.82, L([0.70, 0.92, 0.42])), (0.92, L([0.88, 0.95, 0.66])), (0.96, L([0.80, 0.86, 0.60])),
+                        (1.0, L([0.86, 0.88, 0.70]))])
+    core = n.math("LESS_THAN", rw, 0.40)
+    fib = n.math("ABSOLUTE", n.math("SINE", n.math("MULTIPLY", n.noise(7, 3), 25.0)))
+    seeds = n.math("MULTIPLY", n.math("MULTIPLY", core, n.math("GREATER_THAN", rw, 0.12)),
+                   n.math("LESS_THAN", n.voronoi(16), 0.10))
+    col = n.mix(n.math("MULTIPLY", core, n.math("MULTIPLY", fib, 0.3)), flesh, L([0.94, 0.94, 0.72]))
+    n.color(n.mix(seeds, col, L([0.96, 0.92, 0.76])))
+    sss(n.m, 0.3, (0.07, 0.10, 0.04))
+    n.bump(n.math("ADD", n.math("MULTIPLY", seeds, 0.6), n.math("MULTIPLY", fib, n.math("MULTIPLY", core, 0.3))), 0.3)
+    return bm, o.m, n.m, "白蘭瓜", "honeydew melon"
+
+
+# ---------- 紅心奇異果（綠黃果肉、芯外一圈放射狀紅色） ----------
+def make_red_kiwi():
+    A, B = 0.56, 0.40
+    ZC = B * 0.97
+    bm = mesh_from_sphere(lambda u, y, z: (A * u * (1 + 0.05 * abs(u) ** 6), B * y, ZC + B * z))
+    o = NT("rkiwi_skin", 0.6)
+    o.color(o.ramp(o.noise(9, 4), [(0.0, L([0.42, 0.30, 0.14])), (1.0, L([0.56, 0.42, 0.20]))]))
+    o.bump(o.noise(180, 2), 0.3)
+    n = NT("rkiwi_in", 0.25)
+    rn = ell_rn(n, A, B, B, ZC)
+    ra = axis_r(n, "x", ZC, B)
+    ang = n.math("ARCTAN2", n.math("SUBTRACT", n.z, ZC), n.y)
+    rays = n.math("ABSOLUTE", n.math("SINE", n.math("MULTIPLY", ang, 17.0)))
+    flesh = n.ramp(n.math("MULTIPLY_ADD", rays, 0.22, ra),
+                   [(0.0, L([1.0, 0.96, 0.78])), (0.20, L([0.98, 0.90, 0.62])), (0.26, L([0.86, 0.10, 0.18])),
+                    (0.42, L([0.80, 0.16, 0.16])), (0.50, L([0.78, 0.86, 0.30])), (1.0, L([0.62, 0.80, 0.18]))])
+    ring = n.math("MULTIPLY", step(n, ra, 0.27), n.math("LESS_THAN", ra, 0.40))
+    seeds = n.math("MULTIPLY", ring, n.math("LESS_THAN", n.voronoi(36), 0.11))
+    col = n.mix(seeds, flesh, L([0.05, 0.03, 0.03]))
+    n.color(n.mix(step(n, rn, 0.965), col, L([0.50, 0.36, 0.16])))
+    sss(n.m, 0.3, (0.10, 0.06, 0.03))
+    n.bump(n.noise(70), 0.2)
+    return bm, o.m, n.m, "紅心奇異果", "red kiwi"
+
+
+# ---------- 紫胡蘿蔔（深紫外圈、橘黃芯，切面兩色同心） ----------
+def make_purple_carrot():
+    A, R = 0.85, 0.22
+    ZC = R
+
+    def car(u, y, z):
+        k = (1 - 0.2 * abs(u) ** 8) * (1 - 0.30 * (u + 1))
+        return (A * u, R * y * k, ZC + R * z * k)
+    bm = mesh_from_sphere(car, seg=160)
+    o = NT("pcarrot_skin", 0.45)
+    o.color(o.ramp(o.math("MULTIPLY_ADD", o.noise(4, 4), 0.5, o.math("ABSOLUTE", o.math("SINE", o.math("MULTIPLY", o.x, 60.0)))),
+                   [(0.0, L([0.20, 0.03, 0.18])), (1.0, L([0.32, 0.06, 0.28]))]))
+    o.bump(o.math("LESS_THAN", o.math("ABSOLUTE", o.math("SINE", o.math("MULTIPLY_ADD", o.noise(3, 2), 2.0, o.math("MULTIPLY", o.x, 45.0)))), 0.08), 0.5)
+    n = NT("pcarrot_in", 0.30)
+    taper = n.math("MULTIPLY_ADD", n.x, -0.30 / A, 0.70)
+    ra = n.math("DIVIDE", axis_r(n, "x", ZC, R), n.math("MAXIMUM", taper, 0.05))
+    ang = n.math("ARCTAN2", n.math("SUBTRACT", n.z, ZC), n.y)
+    rays = n.math("ABSOLUTE", n.math("SINE", n.math("MULTIPLY_ADD", n.noise(3, 2), 1.5, n.math("MULTIPLY", ang, 18.0))))
+    core = n.math("LESS_THAN", n.math("MULTIPLY_ADD", n.noise(5, 3), 0.04, ra), 0.50)
+    corecol = n.ramp(n.math("MULTIPLY_ADD", rays, 0.25, ra), [(0.0, L([1.0, 0.86, 0.30])), (0.5, L([0.99, 0.66, 0.10])), (0.75, L([0.97, 0.52, 0.06]))])
+    cortex = n.ramp(ra, [(0.48, L([0.52, 0.06, 0.40])), (0.8, L([0.40, 0.04, 0.32])), (1.0, L([0.28, 0.03, 0.24]))])
+    n.color(n.mix(step(n, ra, 0.96), n.mix(core, cortex, corecol), L([0.24, 0.04, 0.22])))
+    sss(n.m, 0.35, (0.08, 0.04, 0.06))
+    n.bump(n.math("MULTIPLY", core, rays), 0.08)
+    return bm, o.m, n.m, "紫胡蘿蔔", "purple carrot"
+
+
+# ---------- 黃金甜菜（橘褐皮；切面金黃深淺年輪） ----------
+def make_golden_beet():
+    R = 0.46
+    ZC = R * 0.95
+
+    def beet(u, y, z):
+        k = 1 - 0.30 * max(0.0, -z) ** 2
+        return (R * u * k, R * y * k, ZC + R * 0.95 * z * (1 + 0.25 * max(0.0, -z) ** 2))
+    bm = mesh_from_sphere(beet)
+    o = NT("gbeet_skin", 0.45)
+    o.color(o.ramp(o.noise(5, 3), [(0.0, L([0.62, 0.36, 0.12])), (1.0, L([0.78, 0.50, 0.20]))]))
+    o.bump(o.noise(35, 4), 0.25)
+    n = NT("gbeet_in", 0.3)
+    rn = ell_rn(n, R, R, R * 0.95, ZC)
+    rings = n.math("FRACT", n.math("MULTIPLY", n.math("MULTIPLY_ADD", n.noise(2.5, 2), 0.03, rn), 7.0))
+    col = n.ramp(rings, [(0.0, L([1.0, 0.86, 0.30])), (0.45, L([0.99, 0.80, 0.18])), (0.55, L([0.97, 0.62, 0.06])),
+                         (0.92, L([0.96, 0.58, 0.05])), (1.0, L([1.0, 0.86, 0.30]))])
+    n.color(n.mix(step(n, rn, 0.95), col, L([0.70, 0.42, 0.14])))
+    sss(n.m, 0.3, (0.10, 0.07, 0.02))
+    n.bump(n.noise(80, 2), 0.12)
+    return bm, o.m, n.m, "黃金甜菜", "golden beet"
+
+
+# ---------- 黃洋蔥（金褐外皮；切面一圈圈淡黃白同心層） ----------
+def make_yellow_onion():
+    R = 0.50
+    ZC = R * 0.92
+
+    def onion(u, y, z):
+        k = 1 - 0.18 * max(0.0, z) ** 2
+        return (R * u * k, R * y * k, ZC + R * 0.92 * z * (1 + 0.15 * max(0.0, z) ** 3))
+    bm = mesh_from_sphere(onion)
+    o = NT("yonion_skin", 0.35)
+    o.color(o.ramp(o.math("MULTIPLY_ADD", o.noise(4, 2), 0.3, o.math("SINE", o.math("MULTIPLY", o.math("ARCTAN2", o.y, o.x), 18.0))),
+                   [(0.0, L([0.62, 0.36, 0.10])), (1.0, L([0.80, 0.52, 0.20]))]))
+    o.bump(o.noise(50), 0.05)
+    n = NT("yonion_in", 0.25)
+    rn = ell_rn(n, R, R, R * 0.92, ZC)
+    rings = n.math("FRACT", n.math("MULTIPLY", n.math("MULTIPLY_ADD", n.noise(3, 2), 0.02, rn), 10.0))
+    edge = n.math("MAXIMUM", n.math("GREATER_THAN", rings, 0.88), n.math("LESS_THAN", rings, 0.04))
+    body = n.ramp(n.math("MULTIPLY_ADD", rings, 0.5, n.math("MULTIPLY", rn, 0.5)),
+                  [(0.0, L([0.98, 0.96, 0.80])), (0.6, L([0.97, 0.92, 0.66])), (1.0, L([0.92, 0.86, 0.50]))])
+    col = n.mix(edge, body, L([0.86, 0.80, 0.40]))
+    n.color(n.mix(step(n, rn, 0.97), col, L([0.72, 0.44, 0.14])))
+    sss(n.m, 0.4, (0.1, 0.1, 0.06))
+    n.bump(edge, 0.15)
+    return bm, o.m, n.m, "黃洋蔥", "yellow onion"
+
+
+# ---------- 藍寶石原石（六角柱；切面深淺藍色六角環帶） ----------
+def make_sapphire():
+    R, A = 0.30, 0.48
+    ZC = R * 0.90
+
+    def hexp(u, y, z):
+        d = math.hypot(y, z)
+        if d < 1e-9:
+            return (A * math.copysign(1.0, u), 0.0, ZC)
+        th = math.atan2(z, y) + 0.37
+        hexk = math.cos(math.pi / 6) / math.cos(((th + math.pi / 6) % (math.pi / 3)) - math.pi / 6)
+        k = R * (0.7 * hexk + 0.3) * d ** 0.4 / d
+        return (A * math.copysign(abs(u) ** 0.4, u), y * k, ZC + z * k)
+    bm = mesh_from_sphere(hexp, seg=128, rings=96)
+    o = NT("sapphire_out", 0.15)
+    o.color(o.ramp(o.noise(4, 4), [(0.0, L([0.03, 0.08, 0.36])), (0.6, L([0.06, 0.16, 0.56])), (1.0, L([0.30, 0.42, 0.74]))]))
+    o.bump(o.math("ABSOLUTE", o.math("SINE", o.math("MULTIPLY_ADD", o.noise(2, 2), 3.0, o.math("MULTIPLY", o.x, 110.0)))), 0.15)
+    n = NT("sapphire_in", 0.06)
+    ra = n.math("MULTIPLY_ADD", n.noise(4, 2), 0.05, axis_r(n, "x", ZC, R))
+    band = n.math("FRACT", n.math("MULTIPLY", ra, 6.0))
+    col = n.ramp(band, [(0.0, L([0.04, 0.10, 0.48])), (0.45, L([0.10, 0.26, 0.78])), (0.8, L([0.50, 0.66, 0.94])), (1.0, L([0.05, 0.12, 0.52]))])
+    n.color(col)
+    sss(n.m, 0.4, (0.04, 0.06, 0.14))
+    n.bump(n.noise(50, 2), 0.04)
+    return bm, o.m, n.m, "藍寶石原石", "sapphire"
+
+
+# ---------- 彩虹毛線球（外面繞滿毛線；切面一層層彩色毛線環） ----------
+def make_yarn_ball():
+    R = 0.44
+    ZC = R
+    bm = mesh_from_sphere(lambda u, y, z: (R * u, R * y, ZC + R * z), seg=160)
+    pal = [(0.0, L([0.95, 0.30, 0.35])), (0.2, L([0.99, 0.62, 0.20])), (0.4, L([0.98, 0.88, 0.30])),
+           (0.6, L([0.35, 0.78, 0.45])), (0.8, L([0.30, 0.55, 0.92])), (1.0, L([0.70, 0.40, 0.85]))]
+    o = NT("yarn_out", 0.85)
+    ang = o.math("ARCTAN2", o.math("SUBTRACT", o.z, ZC), o.y)
+    strand = o.math("ABSOLUTE", o.math("SINE", o.math("MULTIPLY_ADD", o.noise(2, 2), 4.0, o.math("MULTIPLY", o.x, 70.0))))
+    hue = o.math("FRACT", o.math("MULTIPLY", o.math("FLOOR", o.math("MULTIPLY_ADD", o.noise(1.5, 2), 4.0, o.math("MULTIPLY", ang, 1.0))), 0.618))
+    o.color(o.mix(o.math("MULTIPLY", o.math("LESS_THAN", strand, 0.15), 0.4), o.ramp(hue, pal), L([0.15, 0.12, 0.12])))
+    o.bump(o.math("ADD", strand, o.math("MULTIPLY", o.noise(120, 2), 0.3)), 0.4)
+    n = NT("yarn_in", 0.85)
+    rn = n.math("MULTIPLY_ADD", n.noise(5, 3), 0.04, ell_rn(n, R, R, R, ZC))
+    idx = n.math("FLOOR", n.math("MULTIPLY", rn, 7.0))
+    hue = n.math("FRACT", n.math("MULTIPLY", idx, 0.618))
+    fib = n.math("ABSOLUTE", n.math("SINE", n.math("MULTIPLY_ADD", n.noise(8, 3), 6.0, n.math("MULTIPLY", rn, 160.0))))
+    col = n.mix(n.math("MULTIPLY", n.math("LESS_THAN", fib, 0.2), 0.35), n.ramp(hue, pal), L([0.10, 0.08, 0.08]))
+    col = n.mix(n.math("LESS_THAN", rn, 0.08), col, L([0.92, 0.88, 0.80]))
+    n.color(col)
+    n.bump(n.math("ADD", fib, n.math("MULTIPLY", n.noise(150, 2), 0.3)), 0.35)
+    return bm, o.m, n.m, "彩虹毛線球", "rainbow yarn ball"
+
+
+# ---------- 栗子南瓜（深綠皮、扁圓有棱；切面亮橘厚果肉＋籽腔） ----------
+def make_kabocha():
+    R = 0.50
+    ZC = R * 0.72
+
+    def kab(u, y, z):
+        th = math.atan2(y, u)
+        k = 1 - 0.06 * abs(math.sin(5 * th)) - 0.25 * max(0.0, z) ** 4
+        return (R * u * k, R * y * k, ZC + R * 0.72 * z)
+    bm = mesh_from_sphere(kab, seg=160)
+    o = NT("kabocha_skin", 0.4)
+    o.color(o.ramp(o.math("MULTIPLY_ADD", o.noise(6, 4), 0.6, o.math("MULTIPLY", o.voronoi(20), 0.4)),
+                   [(0.0, L([0.06, 0.18, 0.08])), (0.7, L([0.10, 0.26, 0.10])), (1.0, L([0.42, 0.50, 0.24]))]))
+    o.bump(o.noise(40, 3), 0.15)
+    n = NT("kabocha_in", 0.45)
+    rn = ell_rn(n, R, R, R * 0.72, ZC)
+    rw = n.math("MULTIPLY_ADD", n.noise(5, 3), 0.05, rn)
+    cav = n.math("LESS_THAN", rw, 0.42)
+    fib = n.ramp(n.noise(20), [(0.0, L([0.98, 0.58, 0.10])), (1.0, L([0.96, 0.70, 0.28]))])
+    seeds = n.math("MULTIPLY", n.math("MULTIPLY", cav, n.math("GREATER_THAN", rw, 0.14)), n.math("LESS_THAN", n.voronoi(12), 0.08))
+    flesh = n.ramp(rw, [(0.0, L([1.0, 0.56, 0.06])), (0.90, L([0.99, 0.50, 0.03])), (0.95, L([0.80, 0.70, 0.20])), (1.0, L([0.10, 0.26, 0.10]))])
+    col = n.mix(cav, flesh, fib)
+    n.color(n.mix(seeds, col, L([0.96, 0.90, 0.70])))
+    sss(n.m, 0.2, (0.10, 0.06, 0.02))
+    n.bump(n.math("ADD", n.math("MULTIPLY", seeds, 0.5), n.math("MULTIPLY", n.noise(70), 0.1)), 0.2)
+    return bm, o.m, n.m, "栗子南瓜", "kabocha squash"
+
+
 OBJECTS = {"egg": make_egg, "watermelon": make_watermelon, "cake": make_cake,
            "orange": make_orange, "kiwi": make_kiwi, "avocado": make_avocado, "dragonfruit": make_dragonfruit,
            "cheese": make_cheese, "bread": make_bread, "rainbow_cake": make_rainbow_cake, "geode": make_geode,
@@ -5475,4 +5681,9 @@ OBJECTS = {"egg": make_egg, "watermelon": make_watermelon, "cake": make_cake,
            "bitter_melon": make_bitter_melon, "butternut": make_butternut,
            "green_zebra": make_green_zebra, "yellow_dragonfruit": make_yellow_dragonfruit,
            "ametrine": make_ametrine, "emerald": make_emerald,
-           "glass_marble": make_glass_marble, "radicchio": make_radicchio}
+           "glass_marble": make_glass_marble, "radicchio": make_radicchio,
+           # 2026-12-28 09:00 加（依切割排行：鮮豔蔬果、寶石、分層球）
+           "honeydew": make_honeydew, "red_kiwi": make_red_kiwi,
+           "purple_carrot": make_purple_carrot, "golden_beet": make_golden_beet,
+           "yellow_onion": make_yellow_onion, "sapphire": make_sapphire,
+           "yarn_ball": make_yarn_ball, "kabocha": make_kabocha}

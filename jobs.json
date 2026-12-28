@@ -1138,5 +1138,85 @@
    "--variant",
    "173"
   ]
+ },
+ {
+  "name": "eggcut-honeydew-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "honeydew",
+   "--variant",
+   "174"
+  ]
+ },
+ {
+  "name": "eggcut-red_kiwi-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "red_kiwi",
+   "--variant",
+   "175"
+  ]
+ },
+ {
+  "name": "eggcut-purple_carrot-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "purple_carrot",
+   "--variant",
+   "176"
+  ]
+ },
+ {
+  "name": "eggcut-golden_beet-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "golden_beet",
+   "--variant",
+   "177"
+  ]
+ },
+ {
+  "name": "eggcut-yellow_onion-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "yellow_onion",
+   "--variant",
+   "178"
+  ]
+ },
+ {
+  "name": "eggcut-sapphire-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "sapphire",
+   "--variant",
+   "179"
+  ]
+ },
+ {
+  "name": "eggcut-yarn_ball-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "yarn_ball",
+   "--variant",
+   "180"
+  ]
+ },
+ {
+  "name": "eggcut-kabocha-1",
+  "script": "eggcut",
+  "args": [
+   "--object",
+   "kabocha",
+   "--variant",
+   "181"
+  ]
  }
 ]
