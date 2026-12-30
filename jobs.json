@@ -1,1222 +1,1302 @@
 [
- {
-  "name": "eggcut-mango-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "mango",
-   "--variant",
-   "66"
-  ]
- },
- {
-  "name": "eggcut-millefiori-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "millefiori",
-   "--variant",
-   "67"
-  ]
- },
- {
-  "name": "eggcut-ammonite-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "ammonite",
-   "--variant",
-   "68"
-  ]
- },
- {
-  "name": "eggcut-watermelon_radish-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "watermelon_radish",
-   "--variant",
-   "69"
-  ]
- },
- {
-  "name": "eggcut-macaron-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "macaron",
-   "--variant",
-   "70"
-  ]
- },
- {
-  "name": "eggcut-banana-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "banana",
-   "--variant",
-   "71"
-  ]
- },
- {
-  "name": "eggcut-passion_fruit-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "passion_fruit",
-   "--variant",
-   "72"
-  ]
- },
- {
-  "name": "eggcut-onigiri-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "onigiri",
-   "--variant",
-   "73"
-  ]
- },
- {
-  "name": "eggcut-guava-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "guava",
-   "--variant",
-   "74"
-  ]
- },
- {
-  "name": "eggcut-sand_art-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "sand_art",
-   "--variant",
-   "75"
-  ]
- },
- {
-  "name": "eggcut-cantaloupe-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "cantaloupe",
-   "--variant",
-   "76"
-  ]
- },
- {
-  "name": "eggcut-malachite-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "malachite",
-   "--variant",
-   "77"
-  ]
- },
- {
-  "name": "eggcut-daifuku-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "daifuku",
-   "--variant",
-   "78"
-  ]
- },
- {
-  "name": "eggcut-opal-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "opal",
-   "--variant",
-   "79"
-  ]
- },
- {
-  "name": "eggcut-tiger_eye-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "tiger_eye",
-   "--variant",
-   "80"
-  ]
- },
- {
-  "name": "eggcut-cheesecake-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "cheesecake",
-   "--variant",
-   "81"
-  ]
- },
- {
-  "name": "eggcut-earth-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "earth",
-   "--variant",
-   "82"
-  ]
- },
- {
-  "name": "eggcut-kiwano-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "kiwano",
-   "--variant",
-   "83"
-  ]
- },
- {
-  "name": "eggcut-mangosteen-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "mangosteen",
-   "--variant",
-   "84"
-  ]
- },
- {
-  "name": "eggcut-baseball-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "baseball",
-   "--variant",
-   "85"
-  ]
- },
- {
-  "name": "eggcut-mousse_dome-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "mousse_dome",
-   "--variant",
-   "86"
-  ]
- },
- {
-  "name": "eggcut-tourmaline-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "tourmaline",
-   "--variant",
-   "87"
-  ]
- },
- {
-  "name": "eggcut-plum-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "plum",
-   "--variant",
-   "88"
-  ]
- },
- {
-  "name": "eggcut-bowling_ball-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "bowling_ball",
-   "--variant",
-   "89"
-  ]
- },
- {
-  "name": "eggcut-bell_pepper-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "bell_pepper",
-   "--variant",
-   "90"
-  ]
- },
- {
-  "name": "eggcut-pearl-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "pearl",
-   "--variant",
-   "91"
-  ]
- },
- {
-  "name": "eggcut-apple-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "apple",
-   "--variant",
-   "92"
-  ]
- },
- {
-  "name": "eggcut-fruitcake-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "fruitcake",
-   "--variant",
-   "93"
-  ]
- },
- {
-  "name": "eggcut-fluorite-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "fluorite",
-   "--variant",
-   "94"
-  ]
- },
- {
-  "name": "eggcut-rocky_road-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "rocky_road",
-   "--variant",
-   "95"
-  ]
- },
- {
-  "name": "eggcut-lapis-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "lapis",
-   "--variant",
-   "96"
-  ]
- },
- {
-  "name": "eggcut-zebra_cake-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "zebra_cake",
-   "--variant",
-   "97"
-  ]
- },
- {
-  "name": "eggcut-rhodochrosite-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "rhodochrosite",
-   "--variant",
-   "98"
-  ]
- },
- {
-  "name": "eggcut-durian-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "durian",
-   "--variant",
-   "99"
-  ]
- },
- {
-  "name": "eggcut-pine_cone-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "pine_cone",
-   "--variant",
-   "100"
-  ]
- },
- {
-  "name": "eggcut-blue_cheese-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "blue_cheese",
-   "--variant",
-   "101"
-  ]
- },
- {
-  "name": "eggcut-beef_wellington-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "beef_wellington",
-   "--variant",
-   "102"
-  ]
- },
- {
-  "name": "eggcut-snowflake_obsidian-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "snowflake_obsidian",
-   "--variant",
-   "103"
-  ]
- },
- {
-  "name": "eggcut-rose_quartz-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "rose_quartz",
-   "--variant",
-   "104"
-  ]
- },
- {
-  "name": "eggcut-pecan_pie-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "pecan_pie",
-   "--variant",
-   "105"
-  ]
- },
- {
-  "name": "eggcut-blood_orange-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "blood_orange",
-   "--variant",
-   "106"
-  ]
- },
- {
-  "name": "eggcut-amber-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "amber",
-   "--variant",
-   "107"
-  ]
- },
- {
-  "name": "eggcut-peanut_butter_cup-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "peanut_butter_cup",
-   "--variant",
-   "108"
-  ]
- },
- {
-  "name": "eggcut-jade-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "jade",
-   "--variant",
-   "109"
-  ]
- },
- {
-  "name": "eggcut-tamagoyaki-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "tamagoyaki",
-   "--variant",
-   "110"
-  ]
- },
- {
-  "name": "eggcut-bismuth-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "bismuth",
-   "--variant",
-   "111"
-  ]
- },
- {
-  "name": "eggcut-jupiter-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "jupiter",
-   "--variant",
-   "112"
-  ]
- },
- {
-  "name": "eggcut-tangyuan-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "tangyuan",
-   "--variant",
-   "113"
-  ]
- },
- {
-  "name": "eggcut-century_egg-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "century_egg",
-   "--variant",
-   "114"
-  ]
- },
- {
-  "name": "eggcut-petrified_wood-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "petrified_wood",
-   "--variant",
-   "115"
-  ]
- },
- {
-  "name": "eggcut-carrot-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "carrot",
-   "--variant",
-   "116"
-  ]
- },
- {
-  "name": "eggcut-labradorite-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "labradorite",
-   "--variant",
-   "117"
-  ]
- },
- {
-  "name": "eggcut-red_velvet-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "red_velvet",
-   "--variant",
-   "118"
-  ]
- },
- {
-  "name": "eggcut-ruby_zoisite-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "ruby_zoisite",
-   "--variant",
-   "119"
-  ]
- },
- {
-  "name": "eggcut-okra-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "okra",
-   "--variant",
-   "120"
-  ]
- },
- {
-  "name": "eggcut-ocean_jasper-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "ocean_jasper",
-   "--variant",
-   "121"
-  ]
- },
- {
-  "name": "eggcut-taro-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "taro",
-   "--variant",
-   "122"
-  ]
- },
- {
-  "name": "eggcut-salt_block-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "salt_block",
-   "--variant",
-   "123"
-  ]
- },
- {
-  "name": "eggcut-walnut-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "walnut",
-   "--variant",
-   "124"
-  ]
- },
- {
-  "name": "eggcut-burger-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "burger",
-   "--variant",
-   "125"
-  ]
- },
- {
-  "name": "eggcut-garlic-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "garlic",
-   "--variant",
-   "126"
-  ]
- },
- {
-  "name": "eggcut-choc_ice-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "choc_ice",
-   "--variant",
-   "127"
-  ]
- },
- {
-  "name": "eggcut-honeycomb-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "honeycomb",
-   "--variant",
-   "128"
-  ]
- },
- {
-  "name": "eggcut-xiaolongbao-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "xiaolongbao",
-   "--variant",
-   "129"
-  ]
- },
- {
-  "name": "eggcut-egg_tart-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "egg_tart",
-   "--variant",
-   "130"
-  ]
- },
- {
-  "name": "eggcut-tennis_ball-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "tennis_ball",
-   "--variant",
-   "131"
-  ]
- },
- {
-  "name": "eggcut-lava_cake-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "lava_cake",
-   "--variant",
-   "132"
-  ]
- },
- {
-  "name": "eggcut-artichoke-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "artichoke",
-   "--variant",
-   "133"
-  ]
- },
- {
-  "name": "eggcut-jelly_donut-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "jelly_donut",
-   "--variant",
-   "134"
-  ]
- },
- {
-  "name": "eggcut-cream_puff-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "cream_puff",
-   "--variant",
-   "135"
-  ]
- },
- {
-  "name": "eggcut-hazelnut_praline-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "hazelnut_praline",
-   "--variant",
-   "136"
-  ]
- },
- {
-  "name": "eggcut-flan-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "flan",
-   "--variant",
-   "137"
-  ]
- },
- {
-  "name": "eggcut-bao_bun-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "bao_bun",
-   "--variant",
-   "138"
-  ]
- },
- {
-  "name": "eggcut-egg_yolk_pastry-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "egg_yolk_pastry",
-   "--variant",
-   "139"
-  ]
- },
- {
-  "name": "eggcut-pineapple_cake-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "pineapple_cake",
-   "--variant",
-   "140"
-  ]
- },
- {
-  "name": "eggcut-kitchen_sponge-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "kitchen_sponge",
-   "--variant",
-   "141"
-  ]
- },
- {
-  "name": "eggcut-caramel_bar-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "caramel_bar",
-   "--variant",
-   "142"
-  ]
- },
- {
-  "name": "eggcut-cake_pop-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "cake_pop",
-   "--variant",
-   "143"
-  ]
- },
- {
-  "name": "eggcut-yule_log-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "yule_log",
-   "--variant",
-   "144"
-  ]
- },
- {
-  "name": "eggcut-cinnamon_roll-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "cinnamon_roll",
-   "--variant",
-   "145"
-  ]
- },
- {
-  "name": "eggcut-baumkuchen-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "baumkuchen",
-   "--variant",
-   "146"
-  ]
- },
- {
-  "name": "eggcut-black_forest-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "black_forest",
-   "--variant",
-   "147"
-  ]
- },
- {
-  "name": "eggcut-sandwich-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "sandwich",
-   "--variant",
-   "148"
-  ]
- },
- {
-  "name": "eggcut-pencil-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "pencil",
-   "--variant",
-   "149"
-  ]
- },
- {
-  "name": "eggcut-turquoise-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "turquoise",
-   "--variant",
-   "150"
-  ]
- },
- {
-  "name": "eggcut-amethyst-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "amethyst",
-   "--variant",
-   "151"
-  ]
- },
- {
-  "name": "eggcut-choc_chip_cookie-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "choc_chip_cookie",
-   "--variant",
-   "152"
-  ]
- },
- {
-  "name": "eggcut-panettone-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "panettone",
-   "--variant",
-   "153"
-  ]
- },
- {
-  "name": "eggcut-brie-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "brie",
-   "--variant",
-   "154"
-  ]
- },
- {
-  "name": "eggcut-dorayaki-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "dorayaki",
-   "--variant",
-   "155"
-  ]
- },
- {
-  "name": "eggcut-gold_kiwi-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "gold_kiwi",
-   "--variant",
-   "156"
-  ]
- },
- {
-  "name": "eggcut-pink_lemon-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "pink_lemon",
-   "--variant",
-   "157"
-  ]
- },
- {
-  "name": "eggcut-yellow_watermelon-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "yellow_watermelon",
-   "--variant",
-   "159"
-  ]
- },
- {
-  "name": "eggcut-red_dragonfruit-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "red_dragonfruit",
-   "--variant",
-   "160"
-  ]
- },
- {
-  "name": "eggcut-pomelo-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "pomelo",
-   "--variant",
-   "158"
-  ]
- },
- {
-  "name": "eggcut-beetroot-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "beetroot",
-   "--variant",
-   "161"
-  ]
- },
- {
-  "name": "eggcut-green_cabbage-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "green_cabbage",
-   "--variant",
-   "164"
-  ]
- },
- {
-  "name": "eggcut-prickly_pear-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "prickly_pear",
-   "--variant",
-   "162"
-  ]
- },
- {
-  "name": "eggcut-cricket_ball-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "cricket_ball",
-   "--variant",
-   "166"
-  ]
- },
- {
-  "name": "eggcut-tamarillo-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "tamarillo",
-   "--variant",
-   "163"
-  ]
- },
- {
-  "name": "eggcut-rambutan-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "rambutan",
-   "--variant",
-   "165"
-  ]
- },
- {
-  "name": "eggcut-watermelon_tourmaline-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "watermelon_tourmaline",
-   "--variant",
-   "167"
-  ]
- },
- {
-  "name": "eggcut-cara_cara-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "cara_cara",
-   "--variant",
-   "168"
-  ]
- },
- {
-  "name": "eggcut-yellow_dragonfruit-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "yellow_dragonfruit",
-   "--variant",
-   "175"
-  ]
- },
- {
-  "name": "eggcut-tangerine-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "tangerine",
-   "--variant",
-   "169"
-  ]
- },
- {
-  "name": "eggcut-radicchio-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "radicchio",
-   "--variant",
-   "179"
-  ]
- },
- {
-  "name": "eggcut-green_zebra-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "green_zebra",
-   "--variant",
-   "174"
-  ]
- },
- {
-  "name": "eggcut-ametrine-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "ametrine",
-   "--variant",
-   "176"
-  ]
- },
- {
-  "name": "eggcut-yuzu-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "yuzu",
-   "--variant",
-   "170"
-  ]
- },
- {
-  "name": "eggcut-star_apple-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "star_apple",
-   "--variant",
-   "171"
-  ]
- },
- {
-  "name": "eggcut-emerald-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "emerald",
-   "--variant",
-   "177"
-  ]
- },
- {
-  "name": "eggcut-glass_marble-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "glass_marble",
-   "--variant",
-   "178"
-  ]
- },
- {
-  "name": "eggcut-bitter_melon-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "bitter_melon",
-   "--variant",
-   "172"
-  ]
- },
- {
-  "name": "eggcut-butternut-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "butternut",
-   "--variant",
-   "173"
-  ]
- },
- {
-  "name": "eggcut-honeydew-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "honeydew",
-   "--variant",
-   "174"
-  ]
- },
- {
-  "name": "eggcut-red_kiwi-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "red_kiwi",
-   "--variant",
-   "175"
-  ]
- },
- {
-  "name": "eggcut-purple_carrot-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "purple_carrot",
-   "--variant",
-   "176"
-  ]
- },
- {
-  "name": "eggcut-golden_beet-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "golden_beet",
-   "--variant",
-   "177"
-  ]
- },
- {
-  "name": "eggcut-yellow_onion-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "yellow_onion",
-   "--variant",
-   "178"
-  ]
- },
- {
-  "name": "eggcut-sapphire-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "sapphire",
-   "--variant",
-   "179"
-  ]
- },
- {
-  "name": "eggcut-yarn_ball-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "yarn_ball",
-   "--variant",
-   "180"
-  ]
- },
- {
-  "name": "eggcut-kabocha-1",
-  "script": "eggcut",
-  "args": [
-   "--object",
-   "kabocha",
-   "--variant",
-   "181"
-  ]
- }
+  {
+    "name": "eggcut-mango-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "mango",
+      "--variant",
+      "66"
+    ]
+  },
+  {
+    "name": "eggcut-millefiori-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "millefiori",
+      "--variant",
+      "67"
+    ]
+  },
+  {
+    "name": "eggcut-ammonite-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "ammonite",
+      "--variant",
+      "68"
+    ]
+  },
+  {
+    "name": "eggcut-watermelon_radish-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "watermelon_radish",
+      "--variant",
+      "69"
+    ]
+  },
+  {
+    "name": "eggcut-macaron-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "macaron",
+      "--variant",
+      "70"
+    ]
+  },
+  {
+    "name": "eggcut-banana-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "banana",
+      "--variant",
+      "71"
+    ]
+  },
+  {
+    "name": "eggcut-passion_fruit-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "passion_fruit",
+      "--variant",
+      "72"
+    ]
+  },
+  {
+    "name": "eggcut-onigiri-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "onigiri",
+      "--variant",
+      "73"
+    ]
+  },
+  {
+    "name": "eggcut-guava-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "guava",
+      "--variant",
+      "74"
+    ]
+  },
+  {
+    "name": "eggcut-sand_art-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "sand_art",
+      "--variant",
+      "75"
+    ]
+  },
+  {
+    "name": "eggcut-cantaloupe-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "cantaloupe",
+      "--variant",
+      "76"
+    ]
+  },
+  {
+    "name": "eggcut-malachite-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "malachite",
+      "--variant",
+      "77"
+    ]
+  },
+  {
+    "name": "eggcut-daifuku-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "daifuku",
+      "--variant",
+      "78"
+    ]
+  },
+  {
+    "name": "eggcut-opal-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "opal",
+      "--variant",
+      "79"
+    ]
+  },
+  {
+    "name": "eggcut-tiger_eye-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "tiger_eye",
+      "--variant",
+      "80"
+    ]
+  },
+  {
+    "name": "eggcut-cheesecake-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "cheesecake",
+      "--variant",
+      "81"
+    ]
+  },
+  {
+    "name": "eggcut-earth-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "earth",
+      "--variant",
+      "82"
+    ]
+  },
+  {
+    "name": "eggcut-kiwano-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "kiwano",
+      "--variant",
+      "83"
+    ]
+  },
+  {
+    "name": "eggcut-mangosteen-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "mangosteen",
+      "--variant",
+      "84"
+    ]
+  },
+  {
+    "name": "eggcut-baseball-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "baseball",
+      "--variant",
+      "85"
+    ]
+  },
+  {
+    "name": "eggcut-mousse_dome-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "mousse_dome",
+      "--variant",
+      "86"
+    ]
+  },
+  {
+    "name": "eggcut-tourmaline-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "tourmaline",
+      "--variant",
+      "87"
+    ]
+  },
+  {
+    "name": "eggcut-plum-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "plum",
+      "--variant",
+      "88"
+    ]
+  },
+  {
+    "name": "eggcut-bowling_ball-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "bowling_ball",
+      "--variant",
+      "89"
+    ]
+  },
+  {
+    "name": "eggcut-bell_pepper-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "bell_pepper",
+      "--variant",
+      "90"
+    ]
+  },
+  {
+    "name": "eggcut-pearl-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "pearl",
+      "--variant",
+      "91"
+    ]
+  },
+  {
+    "name": "eggcut-apple-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "apple",
+      "--variant",
+      "92"
+    ]
+  },
+  {
+    "name": "eggcut-fruitcake-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "fruitcake",
+      "--variant",
+      "93"
+    ]
+  },
+  {
+    "name": "eggcut-fluorite-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "fluorite",
+      "--variant",
+      "94"
+    ]
+  },
+  {
+    "name": "eggcut-rocky_road-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "rocky_road",
+      "--variant",
+      "95"
+    ]
+  },
+  {
+    "name": "eggcut-lapis-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "lapis",
+      "--variant",
+      "96"
+    ]
+  },
+  {
+    "name": "eggcut-zebra_cake-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "zebra_cake",
+      "--variant",
+      "97"
+    ]
+  },
+  {
+    "name": "eggcut-rhodochrosite-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "rhodochrosite",
+      "--variant",
+      "98"
+    ]
+  },
+  {
+    "name": "eggcut-durian-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "durian",
+      "--variant",
+      "99"
+    ]
+  },
+  {
+    "name": "eggcut-pine_cone-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "pine_cone",
+      "--variant",
+      "100"
+    ]
+  },
+  {
+    "name": "eggcut-blue_cheese-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "blue_cheese",
+      "--variant",
+      "101"
+    ]
+  },
+  {
+    "name": "eggcut-beef_wellington-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "beef_wellington",
+      "--variant",
+      "102"
+    ]
+  },
+  {
+    "name": "eggcut-snowflake_obsidian-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "snowflake_obsidian",
+      "--variant",
+      "103"
+    ]
+  },
+  {
+    "name": "eggcut-rose_quartz-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "rose_quartz",
+      "--variant",
+      "104"
+    ]
+  },
+  {
+    "name": "eggcut-pecan_pie-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "pecan_pie",
+      "--variant",
+      "105"
+    ]
+  },
+  {
+    "name": "eggcut-blood_orange-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "blood_orange",
+      "--variant",
+      "106"
+    ]
+  },
+  {
+    "name": "eggcut-amber-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "amber",
+      "--variant",
+      "107"
+    ]
+  },
+  {
+    "name": "eggcut-peanut_butter_cup-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "peanut_butter_cup",
+      "--variant",
+      "108"
+    ]
+  },
+  {
+    "name": "eggcut-jade-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "jade",
+      "--variant",
+      "109"
+    ]
+  },
+  {
+    "name": "eggcut-tamagoyaki-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "tamagoyaki",
+      "--variant",
+      "110"
+    ]
+  },
+  {
+    "name": "eggcut-bismuth-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "bismuth",
+      "--variant",
+      "111"
+    ]
+  },
+  {
+    "name": "eggcut-jupiter-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "jupiter",
+      "--variant",
+      "112"
+    ]
+  },
+  {
+    "name": "eggcut-tangyuan-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "tangyuan",
+      "--variant",
+      "113"
+    ]
+  },
+  {
+    "name": "eggcut-century_egg-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "century_egg",
+      "--variant",
+      "114"
+    ]
+  },
+  {
+    "name": "eggcut-petrified_wood-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "petrified_wood",
+      "--variant",
+      "115"
+    ]
+  },
+  {
+    "name": "eggcut-carrot-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "carrot",
+      "--variant",
+      "116"
+    ]
+  },
+  {
+    "name": "eggcut-labradorite-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "labradorite",
+      "--variant",
+      "117"
+    ]
+  },
+  {
+    "name": "eggcut-red_velvet-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "red_velvet",
+      "--variant",
+      "118"
+    ]
+  },
+  {
+    "name": "eggcut-ruby_zoisite-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "ruby_zoisite",
+      "--variant",
+      "119"
+    ]
+  },
+  {
+    "name": "eggcut-okra-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "okra",
+      "--variant",
+      "120"
+    ]
+  },
+  {
+    "name": "eggcut-ocean_jasper-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "ocean_jasper",
+      "--variant",
+      "121"
+    ]
+  },
+  {
+    "name": "eggcut-taro-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "taro",
+      "--variant",
+      "122"
+    ]
+  },
+  {
+    "name": "eggcut-salt_block-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "salt_block",
+      "--variant",
+      "123"
+    ]
+  },
+  {
+    "name": "eggcut-walnut-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "walnut",
+      "--variant",
+      "124"
+    ]
+  },
+  {
+    "name": "eggcut-burger-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "burger",
+      "--variant",
+      "125"
+    ]
+  },
+  {
+    "name": "eggcut-garlic-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "garlic",
+      "--variant",
+      "126"
+    ]
+  },
+  {
+    "name": "eggcut-choc_ice-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "choc_ice",
+      "--variant",
+      "127"
+    ]
+  },
+  {
+    "name": "eggcut-honeycomb-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "honeycomb",
+      "--variant",
+      "128"
+    ]
+  },
+  {
+    "name": "eggcut-xiaolongbao-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "xiaolongbao",
+      "--variant",
+      "129"
+    ]
+  },
+  {
+    "name": "eggcut-egg_tart-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "egg_tart",
+      "--variant",
+      "130"
+    ]
+  },
+  {
+    "name": "eggcut-tennis_ball-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "tennis_ball",
+      "--variant",
+      "131"
+    ]
+  },
+  {
+    "name": "eggcut-lava_cake-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "lava_cake",
+      "--variant",
+      "132"
+    ]
+  },
+  {
+    "name": "eggcut-artichoke-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "artichoke",
+      "--variant",
+      "133"
+    ]
+  },
+  {
+    "name": "eggcut-jelly_donut-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "jelly_donut",
+      "--variant",
+      "134"
+    ]
+  },
+  {
+    "name": "eggcut-cream_puff-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "cream_puff",
+      "--variant",
+      "135"
+    ]
+  },
+  {
+    "name": "eggcut-hazelnut_praline-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "hazelnut_praline",
+      "--variant",
+      "136"
+    ]
+  },
+  {
+    "name": "eggcut-flan-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "flan",
+      "--variant",
+      "137"
+    ]
+  },
+  {
+    "name": "eggcut-bao_bun-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "bao_bun",
+      "--variant",
+      "138"
+    ]
+  },
+  {
+    "name": "eggcut-egg_yolk_pastry-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "egg_yolk_pastry",
+      "--variant",
+      "139"
+    ]
+  },
+  {
+    "name": "eggcut-pineapple_cake-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "pineapple_cake",
+      "--variant",
+      "140"
+    ]
+  },
+  {
+    "name": "eggcut-kitchen_sponge-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "kitchen_sponge",
+      "--variant",
+      "141"
+    ]
+  },
+  {
+    "name": "eggcut-caramel_bar-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "caramel_bar",
+      "--variant",
+      "142"
+    ]
+  },
+  {
+    "name": "eggcut-cake_pop-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "cake_pop",
+      "--variant",
+      "143"
+    ]
+  },
+  {
+    "name": "eggcut-yule_log-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "yule_log",
+      "--variant",
+      "144"
+    ]
+  },
+  {
+    "name": "eggcut-cinnamon_roll-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "cinnamon_roll",
+      "--variant",
+      "145"
+    ]
+  },
+  {
+    "name": "eggcut-baumkuchen-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "baumkuchen",
+      "--variant",
+      "146"
+    ]
+  },
+  {
+    "name": "eggcut-black_forest-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "black_forest",
+      "--variant",
+      "147"
+    ]
+  },
+  {
+    "name": "eggcut-sandwich-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "sandwich",
+      "--variant",
+      "148"
+    ]
+  },
+  {
+    "name": "eggcut-pencil-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "pencil",
+      "--variant",
+      "149"
+    ]
+  },
+  {
+    "name": "eggcut-turquoise-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "turquoise",
+      "--variant",
+      "150"
+    ]
+  },
+  {
+    "name": "eggcut-amethyst-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "amethyst",
+      "--variant",
+      "151"
+    ]
+  },
+  {
+    "name": "eggcut-choc_chip_cookie-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "choc_chip_cookie",
+      "--variant",
+      "152"
+    ]
+  },
+  {
+    "name": "eggcut-panettone-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "panettone",
+      "--variant",
+      "153"
+    ]
+  },
+  {
+    "name": "eggcut-brie-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "brie",
+      "--variant",
+      "154"
+    ]
+  },
+  {
+    "name": "eggcut-dorayaki-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "dorayaki",
+      "--variant",
+      "155"
+    ]
+  },
+  {
+    "name": "eggcut-gold_kiwi-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "gold_kiwi",
+      "--variant",
+      "156"
+    ]
+  },
+  {
+    "name": "eggcut-pink_lemon-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "pink_lemon",
+      "--variant",
+      "157"
+    ]
+  },
+  {
+    "name": "eggcut-yellow_watermelon-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "yellow_watermelon",
+      "--variant",
+      "159"
+    ]
+  },
+  {
+    "name": "eggcut-red_dragonfruit-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "red_dragonfruit",
+      "--variant",
+      "160"
+    ]
+  },
+  {
+    "name": "eggcut-pomelo-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "pomelo",
+      "--variant",
+      "158"
+    ]
+  },
+  {
+    "name": "eggcut-beetroot-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "beetroot",
+      "--variant",
+      "161"
+    ]
+  },
+  {
+    "name": "eggcut-green_cabbage-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "green_cabbage",
+      "--variant",
+      "164"
+    ]
+  },
+  {
+    "name": "eggcut-prickly_pear-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "prickly_pear",
+      "--variant",
+      "162"
+    ]
+  },
+  {
+    "name": "eggcut-cricket_ball-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "cricket_ball",
+      "--variant",
+      "166"
+    ]
+  },
+  {
+    "name": "eggcut-tamarillo-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "tamarillo",
+      "--variant",
+      "163"
+    ]
+  },
+  {
+    "name": "eggcut-rambutan-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "rambutan",
+      "--variant",
+      "165"
+    ]
+  },
+  {
+    "name": "eggcut-watermelon_tourmaline-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "watermelon_tourmaline",
+      "--variant",
+      "167"
+    ]
+  },
+  {
+    "name": "eggcut-cara_cara-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "cara_cara",
+      "--variant",
+      "168"
+    ]
+  },
+  {
+    "name": "eggcut-yellow_dragonfruit-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "yellow_dragonfruit",
+      "--variant",
+      "175"
+    ]
+  },
+  {
+    "name": "eggcut-tangerine-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "tangerine",
+      "--variant",
+      "169"
+    ]
+  },
+  {
+    "name": "eggcut-radicchio-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "radicchio",
+      "--variant",
+      "179"
+    ]
+  },
+  {
+    "name": "eggcut-green_zebra-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "green_zebra",
+      "--variant",
+      "174"
+    ]
+  },
+  {
+    "name": "eggcut-ametrine-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "ametrine",
+      "--variant",
+      "176"
+    ]
+  },
+  {
+    "name": "eggcut-yuzu-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "yuzu",
+      "--variant",
+      "170"
+    ]
+  },
+  {
+    "name": "eggcut-star_apple-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "star_apple",
+      "--variant",
+      "171"
+    ]
+  },
+  {
+    "name": "eggcut-emerald-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "emerald",
+      "--variant",
+      "177"
+    ]
+  },
+  {
+    "name": "eggcut-glass_marble-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "glass_marble",
+      "--variant",
+      "178"
+    ]
+  },
+  {
+    "name": "eggcut-bitter_melon-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "bitter_melon",
+      "--variant",
+      "172"
+    ]
+  },
+  {
+    "name": "eggcut-butternut-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "butternut",
+      "--variant",
+      "173"
+    ]
+  },
+  {
+    "name": "eggcut-honeydew-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "honeydew",
+      "--variant",
+      "174"
+    ]
+  },
+  {
+    "name": "eggcut-red_kiwi-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "red_kiwi",
+      "--variant",
+      "175"
+    ]
+  },
+  {
+    "name": "eggcut-purple_carrot-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "purple_carrot",
+      "--variant",
+      "176"
+    ]
+  },
+  {
+    "name": "eggcut-golden_beet-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "golden_beet",
+      "--variant",
+      "177"
+    ]
+  },
+  {
+    "name": "eggcut-yellow_onion-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "yellow_onion",
+      "--variant",
+      "178"
+    ]
+  },
+  {
+    "name": "eggcut-sapphire-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "sapphire",
+      "--variant",
+      "179"
+    ]
+  },
+  {
+    "name": "eggcut-yarn_ball-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "yarn_ball",
+      "--variant",
+      "180"
+    ]
+  },
+  {
+    "name": "eggcut-kabocha-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "kabocha",
+      "--variant",
+      "181"
+    ]
+  },
+  {
+    "name": "eggcut-kumquat-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "kumquat",
+      "--variant",
+      "182"
+    ]
+  },
+  {
+    "name": "eggcut-dekopon-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "dekopon",
+      "--variant",
+      "183"
+    ]
+  },
+  {
+    "name": "eggcut-square_watermelon-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "square_watermelon",
+      "--variant",
+      "184"
+    ]
+  },
+  {
+    "name": "eggcut-golden_tomato-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "golden_tomato",
+      "--variant",
+      "185"
+    ]
+  },
+  {
+    "name": "eggcut-canary_melon-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "canary_melon",
+      "--variant",
+      "186"
+    ]
+  },
+  {
+    "name": "eggcut-citrine-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "citrine",
+      "--variant",
+      "187"
+    ]
+  },
+  {
+    "name": "eggcut-aquamarine-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "aquamarine",
+      "--variant",
+      "188"
+    ]
+  },
+  {
+    "name": "eggcut-bouncy_ball-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "bouncy_ball",
+      "--variant",
+      "189"
+    ]
+  }
 ]
