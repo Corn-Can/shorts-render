@@ -1298,5 +1298,85 @@
       "--variant",
       "189"
     ]
+  },
+  {
+    "name": "eggcut-meyer_lemon-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "meyer_lemon",
+      "--variant",
+      "190"
+    ]
+  },
+  {
+    "name": "eggcut-oroblanco-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "oroblanco",
+      "--variant",
+      "191"
+    ]
+  },
+  {
+    "name": "eggcut-calamansi-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "calamansi",
+      "--variant",
+      "192"
+    ]
+  },
+  {
+    "name": "eggcut-orange_watermelon-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "orange_watermelon",
+      "--variant",
+      "193"
+    ]
+  },
+  {
+    "name": "eggcut-purple_tomato-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "purple_tomato",
+      "--variant",
+      "194"
+    ]
+  },
+  {
+    "name": "eggcut-shallot-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "shallot",
+      "--variant",
+      "195"
+    ]
+  },
+  {
+    "name": "eggcut-morganite-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "morganite",
+      "--variant",
+      "196"
+    ]
+  },
+  {
+    "name": "eggcut-red_beryl-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "red_beryl",
+      "--variant",
+      "197"
+    ]
   }
 ]
