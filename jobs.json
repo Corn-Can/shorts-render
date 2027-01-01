@@ -1378,5 +1378,85 @@
       "--variant",
       "197"
     ]
+  },
+  {
+    "name": "eggcut-tangelo-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "tangelo",
+      "--variant",
+      "198"
+    ]
+  },
+  {
+    "name": "eggcut-sudachi-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "sudachi",
+      "--variant",
+      "199"
+    ]
+  },
+  {
+    "name": "eggcut-bergamot-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "bergamot",
+      "--variant",
+      "200"
+    ]
+  },
+  {
+    "name": "eggcut-pepino-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "pepino",
+      "--variant",
+      "201"
+    ]
+  },
+  {
+    "name": "eggcut-kohlrabi-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "kohlrabi",
+      "--variant",
+      "202"
+    ]
+  },
+  {
+    "name": "eggcut-lemon_cucumber-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "lemon_cucumber",
+      "--variant",
+      "203"
+    ]
+  },
+  {
+    "name": "eggcut-tanzanite-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "tanzanite",
+      "--variant",
+      "204"
+    ]
+  },
+  {
+    "name": "eggcut-peridot-1",
+    "script": "eggcut",
+    "args": [
+      "--object",
+      "peridot",
+      "--variant",
+      "205"
+    ]
   }
 ]
